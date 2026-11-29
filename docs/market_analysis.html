@@ -112,6 +112,69 @@
             margin-top: 4px;
         }
         
+
+        /* ===== FIRMY: TYPY I CENY (scorecard z profile_data.json) ===== */
+        /* Kolory typów: mieszkania zostają na repo'wym fiolecie z offer_tagger.TAGS,
+           pokoje idą na amber zamiast niebieskiego — para niebieski/fiolet jest dla
+           deuteranopii nie do rozróżnienia (ΔE 1,3 przy progu 8). */
+        .fsc { --fsc-m: #8b5cf6; --fsc-p: #d1891c; }
+        .fsc-legend {
+            display: flex; flex-wrap: wrap; gap: 8px 20px;
+            font-size: 13px; color: #555; margin-bottom: 14px;
+        }
+        .fsc-legend span { display: flex; align-items: center; gap: 7px; }
+        .fsc-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+        .fsc-legend i.m { background: var(--fsc-m); }
+        .fsc-legend i.p { background: var(--fsc-p); }
+        .fsc-legend i.mk { width: 2px; height: 13px; border-radius: 0; background: #475569; }
+
+        .fsc-scroll { overflow-x: auto; }
+        .fsc-table {
+            width: 100%; border-collapse: collapse; font-size: 13.5px;
+            font-variant-numeric: tabular-nums; min-width: 760px;
+        }
+        .fsc-table th {
+            text-align: left; font-size: 11.5px; letter-spacing: .04em;
+            text-transform: uppercase; color: #666; font-weight: 600;
+            padding: 0 14px 8px 0; border-bottom: 2px solid #e5e7eb; white-space: nowrap;
+        }
+        .fsc-table td { padding: 9px 14px 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .fsc-table tr:last-child td { border-bottom: 0; }
+        .fsc-table tbody tr { cursor: pointer; transition: background .15s; }
+        .fsc-table tbody tr:hover { background: #f8f9fa; }
+        .fsc-table .r { text-align: right; padding-right: 20px; }
+        .fsc-name { font-weight: 600; color: #333; text-decoration: none; }
+        .fsc-name:hover { color: #667eea; text-decoration: underline; }
+        .fsc-name:focus-visible { outline: 2px solid #667eea; outline-offset: 2px; border-radius: 3px; }
+
+        .fsc-bar {
+            position: relative; display: inline-block; width: 96px; height: 8px;
+            background: #eceef2; border-radius: 4px; vertical-align: middle; margin-right: 9px;
+        }
+        .fsc-bar i.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+        .fsc-bar i.fill.m { background: var(--fsc-m); }
+        .fsc-bar i.fill.p { background: var(--fsc-p); }
+        .fsc-bar i.mark { position: absolute; top: -3px; width: 2px; height: 14px; background: #475569; }
+        .fsc-val { font-weight: 600; color: #333; }
+        .fsc-na { color: #b0b4bd; }
+
+        .fsc-act { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-weight: 600; }
+        .fsc-act i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+        .fsc-act i.m { background: var(--fsc-m); }
+        .fsc-act i.p { background: var(--fsc-p); }
+
+        .fsc-spark { width: 86px; height: 24px; display: block; }
+        .fsc-spark polyline { fill: none; stroke: var(--fsc-p); stroke-width: 2; stroke-linejoin: round; }
+        .fsc-spark circle { fill: var(--fsc-p); }
+        .fsc-spark .flat { stroke: #c9ced8; }
+
+        .fsc-foot { color: #666; font-size: 12.5px; margin-top: 14px; line-height: 1.6; }
+        .fsc-foot code { background: #f1f2f4; padding: 1px 5px; border-radius: 4px; }
+
+        @media (max-width: 640px) {
+            .fsc-bar { width: 64px; }
+        }
+
         /* Filtry */
         .filters {
             background: #f8f9fa;
@@ -962,6 +1025,56 @@
                     <li><strong>Oferty poniżej Q1</strong> to okazje - najtańsze 25% rynku</li>
                     <li><strong>Oferty powyżej Q3</strong> to segment premium - najdroższe 25%</li>
                     <li><strong>Różnica między średnią a medianą</strong> wskazuje na asymetrię - duża różnica oznacza outliers (bardzo drogie oferty)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- C: FIRMY — TYPY I CENY (scorecard z profile_data.json) -->
+        <div class="section fsc">
+            <h2>🏢 Firmy: typy i ceny</h2>
+            <p class="section-description">
+                Kto z wynajmujących firmowo handluje mieszkaniami, a kto pokojami — i po ile.
+                Liczone z pełnej bazy ofert za <strong id="fscWindow">ostatnie 5 miesięcy</strong>;
+                „w obrocie" to każde ogłoszenie, które w tym okresie było choć jeden dzień na rynku.
+                Klik w wiersz otwiera okno firmy.
+            </p>
+
+            <div class="stats-grid" id="fscMarket"></div>
+
+            <div class="fsc-legend">
+                <span><i class="m"></i>mieszkania</span>
+                <span><i class="p"></i>pokoje</span>
+                <span><i class="mk"></i>mediana pokoju na całym rynku</span>
+            </div>
+
+            <div class="fsc-scroll">
+                <table class="fsc-table">
+                    <thead>
+                        <tr>
+                            <th>Profil</th>
+                            <th>Mieszkania w obrocie</th>
+                            <th>Pokoje w obrocie</th>
+                            <th class="r">Czynne dziś</th>
+                            <th>Mediana mieszkania</th>
+                            <th>Mediana pokoju</th>
+                            <th>Trend pokoi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fscRows">
+                        <tr><td colspan="7" class="fsc-na">Ładowanie…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="fsc-foot" id="fscFoot"></p>
+
+            <div class="interpretation">
+                <h4>🎯 Jak to czytać?</h4>
+                <ul>
+                    <li><strong>Mieszkania vs pokoje</strong> to kategoria OLX (11 = stancje i pokoje, 15 = mieszkania), a nie zgadywanie z treści. Ogłoszenia sprzed tagowania profili rozstrzyga tytuł.</li>
+                    <li><strong>Mediana</strong> liczona z ceny obowiązującej w oknie — oferta, która zeszła z rynku we wrześniu, wchodzi z ceną z września, nie z ostatniej znanej.</li>
+                    <li><strong>Kreska w słupku mediany pokoju</strong> to mediana całego rynku. Słupek dłuższy niż kreska = firma drożej niż rynek.</li>
+                    <li><strong>Trend pokoi</strong> to liczba ogłoszeń w obrocie w kolejnych miesiącach okna — pokazuje, czy firma wchodzi na rynek, czy się z niego zwija.</li>
                 </ul>
             </div>
         </div>
@@ -1874,8 +1987,173 @@
             });
         });
         
+
+        // ===== FIRMY: TYPY I CENY =====
+        // Dane z profile_data.json (blok 'scorecard' z src/firm_scorecard.py).
+        // Osobny fetch od data.json: awaria jednego źródła nie gasi drugiej sekcji.
+        async function loadScorecard() {
+            try {
+                const response = await fetch('profile_data.json?' + new Date().getTime());
+                const data = await response.json();
+                if (data && data.scorecard) {
+                    renderScorecard(data.scorecard);
+                } else {
+                    scorecardError('Brak bloku scorecard w profile_data.json');
+                }
+            } catch (error) {
+                console.error('Błąd ładowania scorecardu firm:', error);
+                scorecardError('Nie udało się wczytać danych firm');
+            }
+        }
+
+        function scorecardError(message) {
+            const tbody = document.getElementById('fscRows');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="7" class="fsc-na">'
+                    + escapeHtml(message) + '</td></tr>';
+            }
+        }
+
+        function fscBar(value, max, cls, label, tooltip, markValue) {
+            if (!value) return '<span class="fsc-na">—</span>';
+            const width = max > 0 ? Math.max(3, Math.round(100 * value / max)) : 0;
+            const mark = markValue && max > 0
+                ? '<i class="mark" style="left:' + Math.min(100, 100 * markValue / max).toFixed(1) + '%"></i>'
+                : '';
+            return '<span class="fsc-bar" title="' + escapeHtml(tooltip || '') + '">'
+                + '<i class="fill ' + cls + '" style="width:' + width + '%"></i>' + mark
+                + '</span><span class="fsc-val">' + escapeHtml(label) + '</span>';
+        }
+
+        function fscSpark(values, labels) {
+            const max = Math.max(...values);
+            const w = 86, h = 24;
+            if (!max) return '<span class="fsc-na">—</span>';
+            const step = values.length > 1 ? (w - 6) / (values.length - 1) : 0;
+            const y = v => h - 3 - (v / max) * (h - 8);
+            const points = values.map((v, i) => (3 + i * step).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+            const tip = values.map((v, i) => (labels[i] || '') + ': ' + v).join(' · ');
+            return '<svg class="fsc-spark" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="'
+                + escapeHtml(tip) + '"><title>' + escapeHtml(tip) + '</title>'
+                + '<polyline points="' + points + '"/>'
+                + '<circle cx="' + (3 + (values.length - 1) * step).toFixed(1) + '" cy="'
+                + y(values[values.length - 1]).toFixed(1) + '" r="2.8"/></svg>';
+        }
+
+        function fscZl(value) {
+            return value ? value.toLocaleString('pl-PL') + ' zł' : null;
+        }
+
+        function renderScorecard(sc) {
+            const market = sc.market || {};
+
+            const windowLabel = document.getElementById('fscWindow');
+            if (windowLabel) {
+                windowLabel.textContent = sc.window_from + ' – ' + sc.window_to;
+            }
+
+            // Kafelki tła rynkowego
+            const tiles = [
+                {
+                    label: 'Pokoje firmowe dziś',
+                    value: market.firm_rooms_active,
+                    sub: market.firm_rooms_share !== null && market.firm_rooms_share !== undefined
+                        ? 'z ' + market.active_rooms + ' czynnych na rynku = ' + market.firm_rooms_share + '%'
+                        : 'brak czynnych pokoi',
+                    color: '#d1891c'
+                },
+                {
+                    label: 'Mieszkania firmowe w oknie',
+                    value: market.firm_flats_window,
+                    sub: market.top_flat_profile
+                        ? 'z tego ' + market.top_flat_profile + ': ' + market.top_flat_share + '%'
+                        : 'brak mieszkań w oknie',
+                    color: '#8b5cf6'
+                },
+                {
+                    label: 'Mediana pokoju na rynku',
+                    value: fscZl(market.median_room) || '—',
+                    sub: 'wszystkie czynne pokoje, też prywatne',
+                    color: '#667eea'
+                }
+            ];
+
+            // Najdroższa firma po medianie pokoju — liczona z wierszy, nie z backendu,
+            // żeby kafelek zawsze zgadzał się z tym, co widać w tabeli.
+            const priciest = (sc.rows || [])
+                .filter(r => r.window.pokoj.median)
+                .sort((a, b) => b.window.pokoj.median - a.window.pokoj.median)[0];
+            if (priciest) {
+                tiles.push({
+                    label: 'Najdroższe pokoje',
+                    value: priciest.name,
+                    sub: fscZl(priciest.window.pokoj.median) + ' przy medianie rynku '
+                        + (fscZl(market.median_room) || '—'),
+                    color: '#d1891c'
+                });
+            }
+
+            document.getElementById('fscMarket').innerHTML = tiles.map(t =>
+                '<div class="stat-box" style="border-left-color:' + t.color + '">'
+                + '<div class="label">' + escapeHtml(t.label) + '</div>'
+                + '<div class="value">' + escapeHtml(String(t.value === null || t.value === undefined ? '—' : t.value)) + '</div>'
+                + '<div class="subtext">' + escapeHtml(t.sub) + '</div></div>'
+            ).join('');
+
+            // Tabela
+            const max = sc.max || {};
+            const labels = sc.month_labels || [];
+            const rows = (sc.rows || []).map(row => {
+                const flats = row.window.mieszkanie;
+                const rooms = row.window.pokoj;
+                const activeCells = [];
+                if (row.active.mieszkanie) {
+                    activeCells.push('<span class="fsc-act"><i class="m"></i>' + row.active.mieszkanie + '</span>');
+                }
+                if (row.active.pokoj) {
+                    activeCells.push('<span class="fsc-act"><i class="p"></i>' + row.active.pokoj + '</span>');
+                }
+                const widelki = s => (s.min && s.max)
+                    ? 'widełki ' + fscZl(s.min) + ' – ' + fscZl(s.max)
+                    : 'brak cen';
+
+                return '<tr data-profile="' + escapeHtml(row.key) + '">'
+                    + '<td><a class="fsc-name" href="profile_tracker.html#' + encodeURIComponent(row.key) + '">'
+                    + escapeHtml(row.name) + '</a></td>'
+                    + '<td>' + fscBar(flats.count, max.mieszkanie_count, 'm', String(flats.count),
+                        flats.count + ' mieszkań w obrocie') + '</td>'
+                    + '<td>' + fscBar(rooms.count, max.pokoj_count, 'p', String(rooms.count),
+                        rooms.count + ' pokoi w obrocie') + '</td>'
+                    + '<td class="r">' + (activeCells.length ? activeCells.join('') : '<span class="fsc-na">0</span>') + '</td>'
+                    + '<td>' + fscBar(flats.median, max.median_mieszkanie, 'm', fscZl(flats.median) || '—',
+                        widelki(flats)) + '</td>'
+                    + '<td>' + fscBar(rooms.median, max.median_pokoj, 'p', fscZl(rooms.median) || '—',
+                        widelki(rooms), market.median_room) + '</td>'
+                    + '<td>' + fscSpark(row.spark.pokoj || [], labels) + '</td>'
+                    + '</tr>';
+            }).join('');
+
+            const tbody = document.getElementById('fscRows');
+            tbody.innerHTML = rows || '<tr><td colspan="7" class="fsc-na">Brak śledzonych profili</td></tr>';
+            tbody.querySelectorAll('tr[data-profile]').forEach(tr => {
+                tr.addEventListener('click', event => {
+                    if (event.target.closest('a')) return;   // link obsłuży się sam
+                    const link = tr.querySelector('a.fsc-name');
+                    if (link) window.location.href = link.getAttribute('href');
+                });
+            });
+
+            document.getElementById('fscFoot').innerHTML =
+                'Okno: ' + escapeHtml(sc.window_from) + ' – ' + escapeHtml(sc.window_to)
+                + ' (' + labels.length + ' miesięcy). Źródło: <code>data/offers.json</code> → '
+                + '<code>src/firm_scorecard.py</code> → <code>docs/profile_data.json</code>. '
+                + 'Typ oferty z kategorii OLX (<code>offer_type</code>); ogłoszenia bez tego pola '
+                + 'rozstrzyga tytuł, a domyślnie liczą się jako pokoje.';
+        }
+
         // Inicjalizacja
         loadData();
+        loadScorecard();
         console.log('=== MARKET ANALYSIS GOTOWA ===');
     </script>
     <script src="firmy_badge.js" defer></script>
