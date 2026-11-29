@@ -13,6 +13,7 @@ import pytz
 from profiles_config import TRACKED_PROFILES
 from shared_utils import write_json_atomic, format_datetime
 from map_generator import PRICE_RANGES, extract_title
+from firm_scorecard import build_scorecard
 
 
 def format_date_only(iso_string: str) -> str:
@@ -375,12 +376,21 @@ def generate_profile_data(input_file: str, output_file: str):
         for d, counts in sorted(timeline_map.items())
     ]
 
+    # Scorecard firm (sekcja „Firmy: typy i ceny" na market_analysis.html).
+    # Liczony z pełnej listy ofert, nie z `profile_data`: tło rynkowe (mediana
+    # pokoju, udział firm) wymaga też ofert prywatnych.
+    scorecard = build_scorecard(offers, TRACKED_PROFILES, today=now.date())
+    print(f"🏢 Scorecard: {scorecard['window_from']}–{scorecard['window_to']}, "
+          f"{scorecard['market']['firm_flats_window']} mieszkań firmowych w oknie, "
+          f"mediana pokoju na rynku {scorecard['market']['median_room']} zł")
+
     output = {
         'generated_at': now.isoformat(),
         'profiles': profile_data,
         'timeline': timeline,
         'profile_keys': list(TRACKED_PROFILES.keys()),
         'price_ranges': PRICE_RANGES,
+        'scorecard': scorecard,
         'scan_info': {
             'last': data.get('last_scan', ''),
             'next': data.get('next_scan', '')
