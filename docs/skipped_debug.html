@@ -168,7 +168,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
     
         <div class="stat-card no_address">
           <div class="label">Brak adresu</div>
-          <div class="value">10</div>
+          <div class="value">11</div>
           <div class="sub">parser nie znalazł żadnej ulicy w opisie</div>
         </div>
         
@@ -192,7 +192,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         
         <div class="stat-card no_price">
           <div class="label">Brak ceny</div>
-          <div class="value">1</div>
+          <div class="value">3</div>
           <div class="sub">parser nie wyciągnął ceny</div>
         </div>
         
@@ -201,14 +201,35 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <div class="filter-bar">
     <label for="category-filter">Kategoria:</label>
     <select id="category-filter">
-      <option value="all">Wszystkie (16 próbek)</option><option value="no_address">Brak adresu (10)</option><option value="no_coords">Brak współrzędnych (5)</option><option value="excluded">Wykluczone (filtr) (0)</option><option value="duplicate">Duplikaty (0)</option><option value="no_price">Brak ceny (1)</option>
+      <option value="all">Wszystkie (19 próbek)</option><option value="no_address">Brak adresu (11)</option><option value="no_coords">Brak współrzędnych (5)</option><option value="excluded">Wykluczone (filtr) (0)</option><option value="duplicate">Duplikaty (0)</option><option value="no_price">Brak ceny (3)</option>
     </select>
     <label for="search-input">Szukaj:</label>
     <input type="text" id="search-input" placeholder="filtruj po tytule/opisie/URL...">
-    <span class="timestamp">Aktualizacja: 2026-12-06 01:48</span>
+    <span class="timestamp">Aktualizacja: 2026-12-06 15:34</span>
   </div>
 
   <div class="offer-list" id="offer-list">
+    
+    <div class="offer" data-category="no_address" data-search="pokój do wynajęcia pokój do wynajęcia lublin do wynajęcia umeblowany pokój jednoosobowy, przeznaczony dla kobiety studentki lub młodej kobiety pracującej. niedaleko politechniki. czynsz wynosi 1100 zł miesięcznie +niewielkie opłaty , internet dzielony na 3 osoby . w tym kaucja w wysokości miesięcznego czynszu.
+
+do dyspozycji masz kuchnię wyposażoną w lodówkę, płytę grzewczą, piekarnik i mikrofalówkę. w łazience znajduje się prysznic, umywalka oraz toaleta.
+
+pokoj największy na mieszkaniu z balkonem
+po więcej infor">
+      <div class="offer-header">
+        <span class="badge no_address">brak adresu</span>
+        <div class="offer-title">Pokój do wynajęcia</div>
+        <a href="https://www.olx.pl/d/oferta/pokoj-do-wynajecia-CID3-ID1dBiNb.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokój do wynajęcia Lublin Do wynajęcia umeblowany pokój jednoosobowy, przeznaczony dla kobiety studentki lub młodej kobiety pracującej. Niedaleko politechniki. Czynsz wynosi 1100 zł miesięcznie +niewielkie opłaty , internet dzielony na 3 osoby . W tym kaucja w wysokości miesięcznego czynszu.
+
+Do dyspozycji masz kuchnię wyposażoną w lodówkę, płytę grzewczą, piekarnik i mikrofalówkę. W łazience znajduje się prysznic, umywalka oraz toaleta.
+
+Pokoj największy na mieszkaniu z balkonem
+Po więcej infor</div>
+      
+      
+    </div>
     
     <div class="offer" data-category="no_address" data-search="pokój dla kobiety, pokój dla kobiety, lublin pokój, dostęp do kuchni, dostęp do łazienki, bardzo dobre warunki, 1 osobowy, umeblowany, blisko przystanek.
  umeblowany, może być z telewizorem. z dostępem do kuchni i łazienki. z możliwością parkowania samochodu.  w spokojnej i ładnej okolicy. warunki bardzo dobre. blisko centrum handlowego biedronka i lidl.
@@ -314,17 +335,6 @@ S</div>
       
     </div>
     
-    <div class="offer" data-category="no_address" data-search="pokoj 16m2 w domujednorodzinnym pokoj 16m2 w domujednorodzinnym lublin pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu">
-      <div class="offer-header">
-        <span class="badge no_address">brak adresu</span>
-        <div class="offer-title">Pokoj 16m2 w domujednorodzinnym</div>
-        <a href="https://www.olx.pl/d/oferta/pokoj-16m2-w-domujednorodzinnym-CID3-ID1cgVFk.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokoj 16m2 w domujednorodzinnym Lublin Pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu</div>
-      
-      
-    </div>
-    
     <div class="offer" data-category="no_address" data-search="pokój na wynajem blisko politechniki, media w cenie pokój na wynajem blisko politechniki, media w cenie lublin oferuję wynajem umeblowanego pokoju w stancji. 
 
 pokój jest przestronny i jasny, z drewnianą podłogą oraz białymi ścianami. 
@@ -360,6 +370,17 @@ Koszt wynajmu to 650 PLN.
 To idealne miejsce dla studenta, który ceni sobie komfort i dobrą lokalizację. 
 
 Sk</div>
+      
+      
+    </div>
+    
+    <div class="offer" data-category="no_address" data-search="pokoj 16m2 w domujednorodzinnym pokoj 16m2 w domujednorodzinnym lublin pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu">
+      <div class="offer-header">
+        <span class="badge no_address">brak adresu</span>
+        <div class="offer-title">Pokoj 16m2 w domujednorodzinnym</div>
+        <a href="https://www.olx.pl/d/oferta/pokoj-16m2-w-domujednorodzinnym-CID3-ID1cgVFk.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokoj 16m2 w domujednorodzinnym Lublin Pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu</div>
       
       
     </div>
@@ -454,6 +475,28 @@ Dostępn</div>
       </div>
       <div class="offer-desc" onclick="this.classList.toggle('expanded')">Wynajmę pokój Lublin ul. Skałtów Lublin Wynajmę pokój w mieszkaniu trzypokojowym  , dwa pokoje wynajęte studentom . Mieszkanie położone przy ul . Skałyów blisko uczelni .</div>
       <div class="offer-meta"><span class="parsed-addr">parsed: "Skałtów"</span></div>
+      
+    </div>
+    
+    <div class="offer" data-category="no_price" data-search="udostępnię bezpłatnie pokój udostępnię bezpłatnie pokój lublin udostępnię pokój w dzielnicy kalinowszczyzna . w 3-pokojowym mieszkaniu w bloku mieszka tylko starsza pani. pokój udostępnię bezpłatnie w zamian za pomoc w życiu codziennym (posprzątanie, zrobienie zakupów, itp) .dalsze szczegóły do uzgodnienia. oferta skierowana wyłącznie dla pań powyżej 40l (może być pani pracująca). kontakt możliwy również przez whatsapp.">
+      <div class="offer-header">
+        <span class="badge no_price">brak ceny</span>
+        <div class="offer-title">Udostępnię bezpłatnie pokój</div>
+        <a href="https://www.olx.pl/d/oferta/udostepnie-bezplatnie-pokoj-CID3-ID1bQC8N.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Udostępnię bezpłatnie pokój Lublin Udostępnię pokój w dzielnicy Kalinowszczyzna . W 3-pokojowym mieszkaniu w bloku mieszka tylko starsza Pani. Pokój udostępnię bezpłatnie w zamian za pomoc w życiu codziennym (posprzątanie, zrobienie zakupów, itp) .Dalsze szczegóły do uzgodnienia. Oferta skierowana wyłącznie dla pań powyżej 40l (może być pani pracująca). Kontakt możliwy również przez WhatsApp.</div>
+      
+      
+    </div>
+    
+    <div class="offer" data-category="no_price" data-search="udostępnię bezpłatnie pokój udostępnię bezpłatnie pokój lublin udostępnię pokój w dzielnicy kalinowszczyzna . w 3-pokojowym mieszkaniu w bloku mieszka tylko starsza pani. pokój udostępnię bezpłatnie w zamian za pomoc w życiu codziennym (posprzątanie, zrobienie zakupów, itp) .dalsze szczegóły do uzgodnienia. oferta skierowana wyłącznie dla pań powyżej 40l (może być pani pracująca). kontakt możliwy również przez whatsapp.">
+      <div class="offer-header">
+        <span class="badge no_price">brak ceny</span>
+        <div class="offer-title">Udostępnię bezpłatnie pokój</div>
+        <a href="https://www.olx.pl/d/oferta/udostepnie-bezplatnie-pokoj-CID3-ID1bQC8N.html?search_reason=search%7Cpromoted" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Udostępnię bezpłatnie pokój Lublin Udostępnię pokój w dzielnicy Kalinowszczyzna . W 3-pokojowym mieszkaniu w bloku mieszka tylko starsza Pani. Pokój udostępnię bezpłatnie w zamian za pomoc w życiu codziennym (posprzątanie, zrobienie zakupów, itp) .Dalsze szczegóły do uzgodnienia. Oferta skierowana wyłącznie dla pań powyżej 40l (może być pani pracująca). Kontakt możliwy również przez WhatsApp.</div>
+      
       
     </div>
     
