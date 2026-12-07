@@ -9,6 +9,11 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Trend: dynamiczna oś Y w trybie „Rozbij" (2026-12-07)
+- **zgłoszenie Mateusza**: po przełączeniu głównego wykresu na „Rozbij — nowe / reaktywacje" skala stała od 200 i nie reagowała na wyłączenie pasma.
+- **przyczyna**: `stackedOptions()` w `docs/trend.html` dziedziczyło `yaxis` z trybu Suma — sztywne widełki dopasowane do linii Indeksu (min ≈ 200). Stos zaczyna się od 0, więc dolne pasmo było ucięte, a po wyłączeniu pasma skala zostawała pod sumą.
+- **fix**: `stackYaxis()` — oś od 0 do szczytu **widocznych** pasm, okrągły krok (≤ 6 przedziałów); przeliczana w `refreshTodayLabel()` przy każdym kliknięciu chipa. Zweryfikowane w Chromium: oba pasma 0–1000, same reaktywacje 0–400, po ponownym włączeniu wraca 0–1000.
+
 ### Analiza rynku: sekcja „Firmy: typy i ceny" (2026-11-29)
 - **zgłoszenie Mateusza**: „ile Poqui ma mieszkań a ile pokoi na wynajem, jakie są widełki cenowe". Z trzech podglądów (A: panel w oknie firmy, B: osobna zakładka z widełkami, C: scorecard wszystkich firm) wybrał **wariant C**.
 - **backend (`src/firm_scorecard.py`, nowy)**: `build_scorecard()` liczy per profil per typ w oknie 5 miesięcy (ruchome, od pierwszego dnia miesiąca sprzed czterech): ogłoszenia w obrocie, mediana i widełki cen, stan czynny dziś, przebieg miesięczny do sparkline'a. Cena brana z `price.history_full` **na koniec okna**, nie z `price.current` — oferta, która zeszła z rynku we wrześniu, wchodzi do mediany z ceną z września. Tło rynkowe (mediana pokoju, udział firm w podaży) liczone z **wszystkich** ofert, też prywatnych, bo inaczej nie widać, czy firma jest droga, czy rynek.
