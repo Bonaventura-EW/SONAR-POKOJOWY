@@ -1,8 +1,65 @@
 {
   "system": "sonar",
-  "generatedAt": "2026-12-09T21:03:36.015874+01:00",
+  "generatedAt": "2026-12-10T23:05:23.507134+01:00",
   "count": 20,
   "scans": [
+    {
+      "id": "2026-12-10T23-02-48",
+      "timestamp": "2026-12-10T23:02:48.701919+01:00",
+      "endTimestamp": "2026-12-10T23:03:49.649267+01:00",
+      "durationSeconds": 60.94,
+      "durationFormatted": "1m 0s",
+      "uiStatus": "success",
+      "rawStatus": "completed",
+      "offers": {
+        "found": 431,
+        "processed": 410,
+        "new": 4,
+        "deactivated": null,
+        "updated": 406,
+        "active": 378,
+        "inactive": 3293
+      },
+      "skipped": {
+        "noAddress": 14,
+        "noPrice": 3,
+        "noCoords": 4,
+        "duplicates": 0
+      },
+      "errors": [],
+      "hasErrors": false
+    },
+    {
+      "id": "2026-12-10T22-59-15",
+      "timestamp": "2026-12-10T22:59:15.993644+01:00",
+      "endTimestamp": "2026-12-10T22:59:48.090453+01:00",
+      "durationSeconds": 32.07,
+      "durationFormatted": "32s",
+      "uiStatus": "failed",
+      "rawStatus": "warning",
+      "offers": {
+        "found": 47,
+        "processed": 29,
+        "new": 0,
+        "deactivated": null,
+        "updated": 29,
+        "active": 387,
+        "inactive": 3280
+      },
+      "skipped": {
+        "noAddress": 1,
+        "noPrice": 17,
+        "noCoords": 0,
+        "duplicates": 0
+      },
+      "errors": [
+        {
+          "message": "SCRAPE_PARTIAL: scraper zwrócił tylko 47 ofert (baza: 387 aktywnych, próg: 116). Prawdopodobna blokada OLX lub awaria scrapera.",
+          "timestamp": "2026-12-10T22:59:46.142340+01:00"
+        }
+      ],
+      "hasErrors": true
+    },
     {
       "id": "2026-12-09T21-00-14",
       "timestamp": "2026-12-09T21:00:14.501215+01:00",
@@ -457,7 +514,7 @@
         "found": 450,
         "processed": 426,
         "new": 3,
-        "deactivated": 18,
+        "deactivated": null,
         "updated": 423,
         "active": 377,
         "inactive": 3216
@@ -467,58 +524,6 @@
         "noPrice": 2,
         "noCoords": 5,
         "duplicates": 0
-      },
-      "errors": [],
-      "hasErrors": false
-    },
-    {
-      "id": "2026-11-29T16-06-53",
-      "timestamp": "2026-11-29T16:06:53.298331+01:00",
-      "endTimestamp": "2026-11-29T16:09:44.504505+01:00",
-      "durationSeconds": 171.2,
-      "durationFormatted": "2m 51s",
-      "uiStatus": "success",
-      "rawStatus": "completed",
-      "offers": {
-        "found": 455,
-        "processed": 428,
-        "new": 5,
-        "deactivated": 27,
-        "updated": 423,
-        "active": 368,
-        "inactive": 3222
-      },
-      "skipped": {
-        "noAddress": 16,
-        "noPrice": 4,
-        "noCoords": 7,
-        "duplicates": 0
-      },
-      "errors": [],
-      "hasErrors": false
-    },
-    {
-      "id": "2026-11-29T01-13-50",
-      "timestamp": "2026-11-29T01:13:50.938871+01:00",
-      "endTimestamp": "2026-11-29T01:15:48.577372+01:00",
-      "durationSeconds": 117.62,
-      "durationFormatted": "1m 57s",
-      "uiStatus": "success",
-      "rawStatus": "completed",
-      "offers": {
-        "found": 450,
-        "processed": 425,
-        "new": 6,
-        "deactivated": null,
-        "updated": 419,
-        "active": 382,
-        "inactive": 3203
-      },
-      "skipped": {
-        "noAddress": 15,
-        "noPrice": 2,
-        "noCoords": 7,
-        "duplicates": 1
       },
       "errors": [],
       "hasErrors": false
