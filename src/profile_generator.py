@@ -12,6 +12,7 @@ import pytz
 
 from profiles_config import TRACKED_PROFILES
 from shared_utils import write_json_atomic, format_datetime
+import promotion_tracker
 from map_generator import PRICE_RANGES, extract_title
 from firm_scorecard import build_scorecard
 
@@ -268,6 +269,12 @@ def generate_profile_data(input_file: str, output_file: str):
             'refresh_count': offer.get('refresh_count', 0),
             'refresh_dates': offer.get('refresh_dates', []),
             'last_refresh_date': offer.get('last_refresh_date', ''),
+            # Rodzaje promocji/odświeżeń z API v1 profili (promotion_tracker, od 12.12.2026)
+            'promo_active': (promotion_tracker.active_with_days_left(offer, now.strftime('%Y-%m-%d'))
+                             if is_active else []),
+            'promo_history': offer.get('promo_history', []),
+            'promo_package': offer.get('promo_package'),
+            'refresh_kinds': offer.get('refresh_kinds', {}),
             'reactivation_count': offer.get('reactivation_count', 0),
             # Daty reaktywacji (DD.MM.YYYY). Historycznie znamy tylko ostatnią,
             # więc len(dates) może być < reactivation_count → front pokazuje "+N wcześniej".

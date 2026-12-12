@@ -25,6 +25,7 @@ from scan_logger import ScanLogger
 from shared_utils import write_json_atomic, DATA_DIR
 import index_history
 import price_history
+import promotion_tracker
 
 class SonarPokojowy:
     # Hierarchia precyzji adresu — im wyżej, tym lepszy marker. Używane przy
@@ -919,6 +920,35 @@ class SonarPokojowy:
         dates.append(today)
         existing['promoted_count'] = len(dates)
         return True
+
+    def _apply_profile_promotions(self) -> None:
+        """Zapisuje rodzaj promocji (wyróżnienie 3/7/30 dni, strona główna)
+        i rodzaj odświeżenia (auto/płatne/darmowe) dla ofert z profili firm.
+
+        Dane: `scraper.profile_promotions` (short_id → classify_api_promotion)
+        z bieżącego skanu profili. Oferta firmowa nieobecna w skanie traci
+        `promo_active` — ale TYLKO gdy skan profili w ogóle coś zwrócił
+        (pusty wynik = awaria API, nie koniec wszystkich promocji).
+        """
+        promos = getattr(self.scraper, 'profile_promotions', None) or {}
+        if not promos:
+            print("   ℹ️ Promocje firm: brak danych z API profili — pomijam")
+            return
+        today = datetime.now(self.tz).strftime('%Y-%m-%d')
+        seen, counts = set(), {}
+        for short_id, info in promos.items():
+            offer = self._find_existing_offer_by_short_id(short_id)
+            if not offer:
+                continue
+            promotion_tracker.apply_promotion(offer, info, today)
+            seen.add(offer['id'])
+            for k in info.get('kinds') or []:
+                counts[k] = counts.get(k, 0) + 1
+        for offer in self.database['offers']:
+            if offer.get('profile_name') and offer['id'] not in seen:
+                promotion_tracker.clear_promotion(offer, today)
+        summary = ', '.join(f"{k}: {v}" for k, v in sorted(counts.items())) or 'brak'
+        print(f"   ⭐ Promocje firm ({len(seen)} ofert): {summary}")
 
     def _apply_price_change(self, offer: Dict, new_price: int, new_source: str,
                             update_reason: str):
@@ -2167,6 +2197,9 @@ class SonarPokojowy:
                 self._mark_inactive_offers(current_offer_ids, skipped_ids, skipped_refresh_map,
                                            promoted_ids=promoted_ids)
             
+            # Rodzaje promocji i odświeżeń ofert firmowych (API v1 profili)
+            self._apply_profile_promotions()
+
             # Aktualizuj days_active dla WSZYSTKICH ofert
             self._update_days_active()
             

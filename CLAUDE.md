@@ -184,6 +184,7 @@ git push
 | "OCR / parser łapie bzdury" | `src/address_parser_data.py` → `EXCLUDED_WORDS` (blocklista). Po zmianie: `python test_address_parser_golden.py` (regresja na 2255 realnych tekstach). Zmiana zamierzona → `python scripts/build_golden.py`. |
 | "marker na złej ulicy obok prawdziwej" (punkt orientacyjny wygrał) | `extract_street_only` — ulica ZNANA bije NIEZNANĄ bez względu na pozycję. Dodaj realną ulicę (też dwuczłonową) do `HARDCODED_LUBLIN_STREETS`. Patrz pułapka Backend/pipeline. |
 | "w Ulubionych nie ma wykresów od <data>" / karta świeci AKTYWNA mimo zmian | `data/favorites_status.json` (ile ofert zmierzono, ile padło) + alert `favorites_stale` w `docs/api/status.json`. Źródło snapshotu: `favorites_tracker.fetch_page_snapshot` — NIE API v1, patrz pułapka wyżej. |
+| "zły typ promocji" / "brak plakietki wyróżnienia" w Firmach | `src/promotion_tracker.py` — źródło to `promotions_applied` z API v1 profili (`topadN`/`homepageN`), NIE flagi `promotion.*` (`premium_ad_page` to nie promocja). API nie podaje startu promocji: `promo_history` budujemy sami od pierwszego skanu. |
 | "golden test nagle pokazuje regresje" | NAJPIERW `pip install -r requirements.txt` (brak `geopy`/`pytz` → fałszywe regresje), dopiero potem podejrzewaj golden. Zdrowy = 2255/2255. |
 
 ---
