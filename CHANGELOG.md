@@ -9,6 +9,11 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Firmy: daty zmian cen w kartach wersji adresu (2026-12-12)
+- **zgłoszenie Mateusza**: oferta bez zmiany adresu pokazuje ceny z datami, a oferta po zmianie adresu tylko „699 650 599 zł".
+- **diagnoza**: dwa renderery — `buildSparkline` (lista cena + data) i `verCard` (ceny zbite w linię). Dane z datami są w obu (`address_versions[].price_history[].date`), więc tylko front.
+- **fix (`docs/profile_tracker.html`, `verCard`)**: wariant A — ta sama lista cena + data i godzina co w zwykłej karcie (klasa `history-list`). Usunięta martwa klasa `.spark-prices`.
+
 ### Firmy: rodzaje promocji i odświeżeń — warianty A, B, C (2026-12-12)
 - **zlecenie Mateusza**: rozróżnić wyróżnienie 3/7/30 dni i stronę główną 7 dni, odświeżenia osobno. Zaakceptowane wszystkie 3 warianty z makiety.
 - **diagnoza (sonda `data/promotion_probe.json`, 12.12 14:17)**: samo `promotion` z API v1 to flagi bez czasu trwania (`top_ad`, `highlighted`, `premium_ad_page`…). Typ z długością siedzi w **`promotions_applied`** (np. `{"bundle_optimum": ["topad7", "pushup_automatic"]}`) — tak robi to SZPERACZ (`classify_api_promotion`). `premium_ad_page` (7 z 32 ofert) to płatny wygląd strony, NIE promocja widoczności. Sonda usunięta.

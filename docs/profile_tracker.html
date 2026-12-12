@@ -525,9 +525,9 @@
         .st-ended { background: #f1f5f9; color: #94a3b8; }
         .ver-range { font-size: 10px; color: #94a3b8; margin-top: 1px; }
         .ver-body { display: flex; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
-        .ver-body .spark-wrap { display: flex; align-items: center; gap: 7px; }
+        .ver-body .spark-wrap { display: flex; align-items: flex-start; gap: 7px; }
+        .ver-body .spark-wrap .spark-label, .ver-body .spark-wrap svg { margin-top: 3px; }
         .ver-body .spark-label { font-size: 9px; color: #94a3b8; text-transform: uppercase; }
-        .ver-body .spark-prices { font-size: 10px; color: #475569; }
         .ver-counters { display: flex; gap: 12px; font-size: 10px; }
         .vc { color: #475569; } .vc b { color: #d97706; } .vc.reakt b { color: #92400e; }
         /* Pasek odświeżeń wewnątrz bieżącej wersji adresu — wariant kompaktowy */
@@ -1428,12 +1428,13 @@ function verCard(v, offerId, vIndex, o) {
         : '<span class="ver-status st-ended">' + (v.current ? 'NIEAKTYWNA' : 'ZAKOŃCZONA') + '</span>';
     const range = v.current ? ('od ' + (v.first_seen || '—'))
                             : ((v.first_seen || '—') + ' → ' + (v.last_seen || '—'));
-    const prices = (v.price_history || []).map(h => h.price);
-    const priceList = prices.length
-        ? prices.map((p, i) => {
-            const cls = i === 0 ? 'same' : p < prices[i - 1] ? 'down' : p > prices[i - 1] ? 'up' : 'same';
-            return '<span class="hp ' + cls + '">' + p + (i === prices.length - 1 ? ' zł' : '') + '</span>';
-          }).join(' ')
+    // Ceny z datą zmiany — ta sama lista co w karcie bez zmiany adresu (buildSparkline)
+    const hist = v.price_history || [];
+    const priceList = hist.length
+        ? '<div class="history-list">' + hist.map((h, i) => {
+            const cls = i === 0 ? 'same' : h.price < hist[i - 1].price ? 'down' : h.price > hist[i - 1].price ? 'up' : 'same';
+            return '<div><span class="hp ' + cls + '">' + h.price + ' zł</span> <span class="hd">' + (h.date || '') + '</span></div>';
+          }).join('') + '</div>'
         : '—';
     // Klik: bieżąca → pin aktywny; zakończona z coords → jej archiwalny pin
     const clickable = v.current || (v.lat && v.lon);
@@ -1448,7 +1449,7 @@ function verCard(v, offerId, vIndex, o) {
         + '<div class="ver-range">' + range + '</div>'
         + (v.title ? '<div class="ver-title' + (v.current ? ' hi' : '') + '"><span class="ic">📝</span> ' + escHtml(v.title) + '</div>' : '')
         + '<div class="ver-body">'
-        +   '<div class="spark-wrap"><span class="spark-label">Ceny</span>' + verSpark(v.price_history) + '<span class="spark-prices">' + priceList + '</span></div>'
+        +   '<div class="spark-wrap"><span class="spark-label">Ceny</span>' + verSpark(v.price_history) + priceList + '</div>'
         +   '<div class="ver-counters"><span class="vc">🔄 odświeżenia: <b>' + (v.refresh_count || 0) + '</b></span><span class="vc reakt">♻ reaktywacje: <b>' + (v.reactivation_count || 0) + '</b></span></div>'
         + '</div>'
         // Pasek odświeżeń (14 dni) tylko dla wersji bieżącej — top-level refresh_dates
