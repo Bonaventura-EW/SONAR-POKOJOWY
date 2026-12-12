@@ -443,7 +443,44 @@
         .refresh-row { display: flex; align-items: center; gap: 8px; padding-top: 5px; border-top: 0.5px solid #e8ecf0; margin-top: 5px; }
         .refresh-bars { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
         .refresh-bar { width: 7px; border-radius: 2px; flex-shrink: 0; }
-        .refresh-bar.hit { background: #f59e0b; height: 16px; }
+        .refresh-bar.hit { background: #1d63d8; height: 16px; }
+        .refresh-bar.hit.k-free { border: 1px solid #93c5fd; box-sizing: border-box; }
+
+        /* ── PROMOCJE (rodzaje z API v1 profili, od 12.12.2026) ── */
+        .badge-promo { font-weight: 700; }
+        .promo-tl { margin-top: 6px; padding-top: 5px; border-top: 0.5px solid #e8ecf0; font-size: 10px; }
+        .promo-tl > summary { cursor: pointer; color: #475569; font-weight: 600; list-style: none; }
+        .promo-tl > summary::-webkit-details-marker { display: none; }
+        .promo-tl > summary::before { content: '▸ '; color: #94a3b8; }
+        .promo-tl[open] > summary::before { content: '▾ '; }
+        .ptl-lane { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+        .ptl-lbl { width: 118px; flex-shrink: 0; color: #334155; }
+        .ptl-track { position: relative; flex: 1; height: 11px; background: #f1f5f9; border-radius: 3px; }
+        .ptl-track span { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+        .ptl-track span.tick { top: 1px; bottom: 1px; width: 4px; border-radius: 2px; margin-left: -2px; }
+        .ptl-axis { display: flex; justify-content: space-between; margin: 3px 0 0 126px; color: #64748b; font-size: 9px; }
+        .ptl-stats { display: flex; gap: 14px; margin-top: 6px; color: #64748b; }
+        .ptl-stats b { color: #0f172a; }
+        .promo-panel { margin: 8px 10px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; font-size: 11px; }
+        .promo-panel > summary { cursor: pointer; padding: 8px 12px; font-weight: 700; color: #334155; list-style: none; }
+        .promo-panel > summary::-webkit-details-marker { display: none; }
+        .promo-panel > summary::before { content: '▸ '; color: #94a3b8; }
+        .promo-panel[open] > summary::before { content: '▾ '; }
+        .promo-panel .pp-sub { font-weight: 400; color: #64748b; }
+        .pp-body { padding: 0 12px 12px; }
+        .pp-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; color: #334155; margin-bottom: 8px; }
+        .pp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+        .pp-legend i.ln { height: 3px; width: 14px; vertical-align: 2px; }
+        .pp-chart { position: relative; height: 130px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #cbd5e1; }
+        .pp-col { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; }
+        .pp-col span { display: block; width: 100%; border-top: 1px solid #fff; box-sizing: border-box; }
+        .pp-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+        .pp-axis { display: flex; justify-content: space-between; color: #64748b; font-size: 9px; margin-top: 3px; }
+        .pp-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .pp-table th, .pp-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #f1f5f9; }
+        .pp-table th { color: #64748b; font-weight: 600; }
+        .pp-table td.n { text-align: right; font-variant-numeric: tabular-nums; }
+        .pp-empty { color: #64748b; padding: 6px 0; }
         .refresh-bar.miss { background: #e2e8f0; height: 4px; border: 1px solid #e2e8f0; }
         .refresh-info { font-size: 10px; line-height: 1.4; }
         .refresh-info .rc { color: #d97706; font-weight: 600; }
@@ -650,6 +687,21 @@
             </div>
 
             <div class="lg-group">
+                <span class="lg-title">Promocje</span>
+                <span class="lg"><span class="badge badge-promo" style="background:#fde68a;color:#78350f">Wyróżnienie 3 dni</span></span>
+                <span class="lg"><span class="badge badge-promo" style="background:#f59e0b;color:#451a03">Wyróżnienie 7 dni</span></span>
+                <span class="lg"><span class="badge badge-promo" style="background:#92400e;color:#fff">Wyróżnienie 30 dni</span></span>
+                <span class="lg"><span class="badge badge-promo" style="background:#6d28d9;color:#fff">Strona główna 7 dni</span></span>
+                <span class="lg"><em>pierścień wokół pinezki = najmocniejsza aktywna promocja</em></span>
+            </div>
+            <div class="lg-group">
+                <span class="lg-title">Odświeżenia</span>
+                <span class="lg"><span class="refresh-bars" style="height:12px"><span class="refresh-bar hit" style="height:11px;background:#172554"></span></span> <em>płatne</em></span>
+                <span class="lg"><span class="refresh-bars" style="height:12px"><span class="refresh-bar hit" style="height:11px;background:#60a5fa"></span></span> <em>automatyczne (pakiet)</em></span>
+                <span class="lg"><span class="refresh-bars" style="height:12px"><span class="refresh-bar hit k-free" style="height:11px;background:#bfdbfe"></span></span> <em>darmowe</em></span>
+                <span class="lg"><span class="refresh-bars" style="height:12px"><span class="refresh-bar hit" style="height:11px"></span></span> <em>rodzaj nieznany (przed 12.12.2026)</em></span>
+            </div>
+            <div class="lg-group">
                 <span class="lg-title">Na mapie</span>
                 <span class="lg"><span class="pin-sig" style="background:#28a745">↓</span> <em>pinezka — cena spadła</em></span>
                 <span class="lg"><span class="pin-sig" style="background:#dc3545">↑</span> <em>pinezka — cena wzrosła</em></span>
@@ -774,7 +826,164 @@ function refreshBadgeSvg(cx, cy, R) {
          + arc(Math.PI * 0.18, Math.PI * 0.96) + arc(Math.PI * 1.18, Math.PI * 1.96);
 }
 
-function makeLeafletIcon(color, active, highlighted, trend, refreshed) {
+// ── PROMOCJE I RODZAJE ODŚWIEŻEŃ (API v1 profili, od 12.12.2026) ─────
+// Klucze z promotion_tracker.py: topadN (wyróżnienie N dni), homepage (strona
+// główna 7 dni); awaryjnie topad/highlight/urgent. Kolory różnią się też
+// jasnością, nie tylko barwą. Kolejność = ważność (backend już sortuje).
+const PROMO_META = {
+    homepage:  { label: 'Strona główna 7 dni', bg: '#6d28d9', fg: '#fff' },
+    topad30:   { label: 'Wyróżnienie 30 dni',  bg: '#92400e', fg: '#fff' },
+    topad7:    { label: 'Wyróżnienie 7 dni',   bg: '#f59e0b', fg: '#451a03' },
+    topad3:    { label: 'Wyróżnienie 3 dni',   bg: '#fde68a', fg: '#78350f' },
+    topad:     { label: 'Wyróżnienie',         bg: '#f59e0b', fg: '#451a03' },
+    highlight: { label: 'Podświetlenie',       bg: '#fef3c7', fg: '#78350f' },
+    urgent:    { label: 'Pilne',               bg: '#dc2626', fg: '#fff' },
+};
+const PROMO_ORDER = Object.keys(PROMO_META);
+function promoMeta(k) {
+    if (PROMO_META[k]) return PROMO_META[k];
+    const m = /^topad(\d+)$/.exec(k || '');
+    return m ? { label: 'Wyróżnienie ' + m[1] + ' dni', bg: '#f59e0b', fg: '#451a03' }
+             : { label: k, bg: '#e2e8f0', fg: '#334155' };
+}
+const REFRESH_KIND_META = {
+    paid: { label: 'płatne',        c: '#172554' },
+    auto: { label: 'automatyczne',  c: '#60a5fa' },
+    free: { label: 'darmowe',       c: '#bfdbfe' },
+};
+const REFRESH_UNKNOWN_C = '#1d63d8';
+
+// Najmocniejsza aktywna promocja (kolor pierścienia pinezki) albo null
+function topPromoColor(offers) {
+    let best = null, bestRank = 1e9;
+    offers.forEach(o => {
+        if (!o.active) return;
+        (o.promo_active || []).forEach(p => {
+            const r = PROMO_ORDER.indexOf(p.kind);
+            const rank = r < 0 ? 50 : r;
+            if (rank < bestRank) { bestRank = rank; best = promoMeta(p.kind).bg; }
+        });
+    });
+    return best;
+}
+
+function promoRingSvg(color) {
+    return color ? '<circle cx="12" cy="11" r="14.5" fill="none" stroke="' + color
+        + '" stroke-width="3"/>' : '';
+}
+
+// Wariant A: plakietki aktywnych promocji z szacunkiem pozostałych dni
+function promoBadges(o) {
+    return (o.promo_active || []).map(p => {
+        const m = promoMeta(p.kind);
+        const left = p.days_left == null ? ''
+            : ' · ' + (p.days_left === 0 ? 'kończy się' : 'jeszcze ~' + p.days_left + ' ' + plural(p.days_left, 'dzień', 'dni', 'dni'));
+        const since = p.since ? p.since.slice(8, 10) + '.' + p.since.slice(5, 7) : '';
+        return '<span class="badge badge-promo" style="background:' + m.bg + ';color:' + m.fg + '"'
+            + ' title="Widziana od ' + since + '. OLX nie podaje daty startu, więc pozostałe dni liczymy od pierwszego skanu z tą promocją.">'
+            + escHtml(m.label) + left + '</span>';
+    }).join('');
+}
+
+// Ostatnie N dni jako klucze YYYY-MM-DD (czas lokalny), od najstarszego
+function lastDayKeys(n) {
+    const t = midnightToday(), out = [];
+    for (let i = n - 1; i >= 0; i--) out.push(dayKey(new Date(t.getTime() - i * DAY_MS)));
+    return out;
+}
+function dm(k) { return k.slice(8, 10) + '.' + k.slice(5, 7); }
+
+// Wariant B: oś czasu 30 dni — tor na każdy typ promocji + tor odświeżeń
+function buildPromoTimeline(o) {
+    const hist = o.promo_history || [];
+    const kinds = o.refresh_kinds || {};
+    const days = lastDayKeys(30), first = days[0], last = days[29], N = days.length;
+    const inWin = hist.filter(s => s.to >= first && s.from <= last);
+    const refreshes = (o.refresh_dates || []).filter(d => d >= first && d <= last);
+    if (!inWin.length && !Object.keys(kinds).length) return '';
+    const idx = d => Math.max(0, days.indexOf(d < first ? first : d > last ? last : d));
+    const laneKinds = PROMO_ORDER.filter(k => inWin.some(s => s.kind === k))
+        .concat([...new Set(inWin.map(s => s.kind))].filter(k => !PROMO_ORDER.includes(k)));
+    let html = '<details class="promo-tl" onclick="event.stopPropagation()"><summary>Promocje i odświeżenia · 30 dni</summary>';
+    laneKinds.forEach(k => {
+        const m = promoMeta(k);
+        html += '<div class="ptl-lane"><span class="ptl-lbl">' + escHtml(m.label) + '</span><div class="ptl-track">'
+            + inWin.filter(s => s.kind === k).map(s => {
+                const a = idx(s.from), b = idx(s.to);
+                return '<span style="left:' + (a / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%;background:' + m.bg
+                    + '" title="' + dm(s.from) + '–' + dm(s.to) + '"></span>';
+            }).join('') + '</div></div>';
+    });
+    html += '<div class="ptl-lane"><span class="ptl-lbl">Odświeżenia</span><div class="ptl-track">'
+        + refreshes.map(d => {
+            const rk = REFRESH_KIND_META[kinds[d]];
+            return '<span class="tick" style="left:' + ((idx(d) + 0.5) / N * 100) + '%;background:'
+                + (rk ? rk.c : REFRESH_UNKNOWN_C) + '" title="' + dm(d) + (rk ? ' · ' + rk.label : '') + '"></span>';
+        }).join('') + '</div></div>';
+    html += '<div class="ptl-axis"><span>' + dm(first) + '</span><span>' + dm(days[10]) + '</span><span>'
+        + dm(days[20]) + '</span><span>dziś</span></div>';
+    const promoDays = new Set();
+    inWin.forEach(s => days.forEach(d => { if (d >= s.from && d <= s.to) promoDays.add(d); }));
+    html += '<div class="ptl-stats"><span><b>' + inWin.length + '</b> ' + plural(inWin.length, 'promocja', 'promocje', 'promocji')
+        + '</span><span><b>' + promoDays.size + '</b> ' + plural(promoDays.size, 'dzień', 'dni', 'dni') + ' z promocją</span><span><b>'
+        + refreshes.length + '</b> ' + plural(refreshes.length, 'odświeżenie', 'odświeżenia', 'odświeżeń') + '</span></div>';
+    return html + '</details>';
+}
+
+// Wariant C: dzienny wykres promocji profilu (słupki wg typu) + linia odświeżeń
+function buildPromoPanel(offers) {
+    const days = lastDayKeys(30), N = days.length;
+    const perDay = days.map(() => ({}));
+    const refresh = days.map(() => 0);
+    const kindsSeen = new Set();
+    const table = {};   // kind → {offers:Set, days:n}
+    offers.forEach(o => {
+        (o.promo_history || []).forEach(s => {
+            days.forEach((d, i) => {
+                if (d < s.from || d > s.to) return;
+                perDay[i][s.kind] = (perDay[i][s.kind] || 0) + 1;
+                kindsSeen.add(s.kind);
+                const t = table[s.kind] || (table[s.kind] = { offers: new Set(), days: 0 });
+                t.offers.add(o.id || o.url); t.days++;
+            });
+        });
+        (o.refresh_dates || []).forEach(d => { const i = days.indexOf(d); if (i >= 0) refresh[i]++; });
+    });
+    const kinds = PROMO_ORDER.filter(k => kindsSeen.has(k))
+        .concat([...kindsSeen].filter(k => !PROMO_ORDER.includes(k)));
+    const totalNow = Object.values(perDay[N - 1]).reduce((a, b) => a + b, 0);
+    let html = '<details class="promo-panel"><summary>⭐ Promocje firmy · 30 dni <span class="pp-sub">— teraz '
+        + totalNow + ' ' + plural(totalNow, 'aktywna', 'aktywne', 'aktywnych') + '</span></summary><div class="pp-body">';
+    if (!kinds.length && !refresh.some(Boolean)) {
+        return html + '<div class="pp-empty">Brak promocji i odświeżeń w ostatnich 30 dniach. Rodzaje promocji zbieramy od 12.12.2026.</div></div></details>';
+    }
+    const maxStack = Math.max(1, ...perDay.map(p => Object.values(p).reduce((a, b) => a + b, 0)));
+    const maxRef = Math.max(1, ...refresh);
+    html += '<div class="pp-legend">'
+        + kinds.map(k => '<span><i style="background:' + promoMeta(k).bg + '"></i>' + escHtml(promoMeta(k).label) + '</span>').join('')
+        + '<span><i class="ln" style="background:' + REFRESH_UNKNOWN_C + '"></i>Odświeżenia (skala: max ' + maxRef + ')</span></div>';
+    html += '<div class="pp-chart">' + perDay.map((p, i) => {
+        const tip = dm(days[i]) + ': ' + (kinds.filter(k => p[k]).map(k => promoMeta(k).label + ' ' + p[k]).join(', ') || 'bez promocji')
+            + ' · odświeżeń ' + refresh[i];
+        // column-reverse: pierwszy element na dole — najsłabsza promocja na dole stosu
+        return '<div class="pp-col" title="' + escHtml(tip) + '">' + kinds.slice().reverse().map(k => p[k]
+            ? '<span style="height:' + (p[k] / maxStack * 100) + '%;background:' + promoMeta(k).bg + '"></span>' : '').join('') + '</div>';
+    }).join('');
+    const pts = refresh.map((r, i) => ((i + 0.5) / N * 100).toFixed(2) + ',' + (100 - r / maxRef * 92).toFixed(2)).join(' ');
+    html += '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts
+        + '" fill="none" stroke="' + REFRESH_UNKNOWN_C + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
+    html += '<div class="pp-axis"><span>' + dm(days[0]) + '</span><span>' + dm(days[10]) + '</span><span>'
+        + dm(days[20]) + '</span><span>dziś</span></div>';
+    if (kinds.length) {
+        html += '<table class="pp-table"><thead><tr><th>Typ</th><th class="n">ofert</th><th class="n">ofertodni</th></tr></thead><tbody>'
+            + kinds.map(k => '<tr><td><span class="badge badge-promo" style="background:' + promoMeta(k).bg + ';color:' + promoMeta(k).fg + '">'
+                + escHtml(promoMeta(k).label) + '</span></td><td class="n">' + table[k].offers.size + '</td><td class="n">' + table[k].days + '</td></tr>').join('')
+            + '</tbody></table>';
+    }
+    return html + '</div></details>';
+}
+
+function makeLeafletIcon(color, active, highlighted, trend, refreshed, promoColor) {
     const stroke = highlighted ? '#f59e0b' : '#d97706';
     const sw = highlighted ? 4 : 2.5;
     const glow = highlighted ? 'filter:drop-shadow(0 0 5px #f59e0b)' : '';
@@ -799,6 +1008,7 @@ function makeLeafletIcon(color, active, highlighted, trend, refreshed) {
     return L.divIcon({
         className: '',
         html: '<svg width="28" height="34" viewBox="-2 -2 28 34" style="overflow:visible;' + glow + '">'
+            + (active ? promoRingSvg(promoColor) : '')
             + '<path d="M12 0C5 0 0 5 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5 19 0 12 0Z"'
             + ' fill="' + color + '" stroke="' + stroke + '" stroke-width="' + sw + '"'
             + (active ? '' : ' opacity="0.35"') + '/>'
@@ -810,7 +1020,7 @@ function makeLeafletIcon(color, active, highlighted, trend, refreshed) {
 // Pinezka stosu — ten sam kształt co zwykła, ale w środku LICZBA ofert
 // zamiast białej kropki. Kolor bierzemy z najtańszej oferty pod adresem,
 // żeby skala cen na mapie dalej działała.
-function makeStackIcon(color, count, allInactive, highlighted, refreshed) {
+function makeStackIcon(color, count, allInactive, highlighted, refreshed, promoColor) {
     const stroke = highlighted ? '#f59e0b' : '#d97706';
     const sw = highlighted ? 4 : 2.5;
     const glow = highlighted ? 'filter:drop-shadow(0 0 5px #f59e0b)' : '';
@@ -818,6 +1028,7 @@ function makeStackIcon(color, count, allInactive, highlighted, refreshed) {
     return L.divIcon({
         className: '',
         html: '<svg width="28" height="34" viewBox="-2 -2 28 34" style="overflow:visible;' + glow + '">'
+            + promoRingSvg(promoColor)
             + '<path d="M12 0C5 0 0 5 0 12C0 21 12 32 12 32C12 32 24 21 24 12C24 5 19 0 12 0Z"'
             + ' fill="' + color + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + op + '/>'
             + '<circle cx="12" cy="11" r="7.4" fill="white"' + op + '/>'
@@ -833,8 +1044,8 @@ function makeStackIcon(color, count, allInactive, highlighted, refreshed) {
 // pojedynczą ofertą albo stosem, a te mają różne ikony.
 function applyMarkerIcon(m, highlighted) {
     m.marker.setIcon(m.stack
-        ? makeStackIcon(m.color, m.count, m.allInactive, highlighted, m.refreshed)
-        : makeLeafletIcon(m.color, m.active, highlighted, m.trend, m.refreshed));
+        ? makeStackIcon(m.color, m.count, m.allInactive, highlighted, m.refreshed, m.promoColor)
+        : makeLeafletIcon(m.color, m.active, highlighted, m.trend, m.refreshed, m.promoColor));
 }
 
 // Tylko http(s) trafia do href — dane pochodzą z OLX-a, nie ufamy im w ciemno.
@@ -889,8 +1100,9 @@ function renderMarkers(profileKey) {
 
         const color = pc(o.price);
         const refreshed = isRecentlyRefreshed(o);
+        const promoColor = topPromoColor([o]);
         const marker = L.marker([o.lat, o.lon],
-            { icon: makeLeafletIcon(color, o.active, false, o.price_trend, refreshed) });
+            { icon: makeLeafletIcon(color, o.active, false, o.price_trend, refreshed, promoColor) });
 
         const typeLabel = o.offer_type === 'mieszkanie' ? '🏠 mieszkanie' : o.offer_type === 'pokoj' ? '🛏 pokój' : '';
         const histHtml = (o.price_history || []).slice(-4).map(h =>
@@ -904,6 +1116,7 @@ function renderMarkers(profileKey) {
             + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:4px">' + o.price + ' zł</div>'
             + (o.refresh_count > 0 ? '<div style="font-size:10px;color:#d97706">🔄 odświeżeń: ' + o.refresh_count + '</div>' : '')
             + (refreshed ? '<div style="font-size:10px;color:#1d63d8;font-weight:700">↻ odświeżona w ostatnich 24h</div>' : '')
+            + (o.active && (o.promo_active || []).length ? '<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:3px">' + promoBadges(o) + '</div>' : '')
             + (histHtml ? '<div style="margin-top:5px;padding-top:5px;border-top:1px solid #e2e8f0"><b style="font-size:10px;color:#94a3b8">HISTORIA</b>' + histHtml + '</div>' : '')
             + '<div style="margin-top:6px"><a href="' + o.url + '" target="_blank" style="color:#3b82f6;font-size:11px">Otwórz na OLX ↗</a></div>'
             + '</div>',
@@ -912,7 +1125,7 @@ function renderMarkers(profileKey) {
 
         marker.on('click', () => hlOffer(o.id || o.url));
         marker.addTo(map);
-        leafletMarkers[o.id || o.url] = { marker, color, active: o.active, trend: o.price_trend, refreshed };
+        leafletMarkers[o.id || o.url] = { marker, color, active: o.active, trend: o.price_trend, refreshed, promoColor };
         bounds.push([o.lat, o.lon]);
 
         renderArchivalVersions(o, bounds);
@@ -973,16 +1186,17 @@ function renderStackMarker(group, bounds) {
     // Pod jednym adresem bywa kilkanaście ofert — badge zapala się, gdy CHOĆ JEDNA
     // została podbita w ostatnich 24h. Którą, mówi lista w popupie.
     const refreshed = group.some(o => isRecentlyRefreshed(o));
+    const promoColor = topPromoColor(group);
 
     const marker = L.marker([first.lat, first.lon], {
-        icon: makeStackIcon(color, group.length, allInactive, false, refreshed)
+        icon: makeStackIcon(color, group.length, allInactive, false, refreshed, promoColor)
     });
     marker.bindPopup(buildStackPopup(first.address, group), { maxWidth: 300, minWidth: 250 });
     marker.addTo(map);
 
     // Każde ID z grupy wskazuje na TEN SAM marker — dzięki temu klik w wiersz
     // listy po prawej dalej trafia w pinezkę (hlOffer szuka po id oferty).
-    const entry = { marker, color, count: group.length, allInactive, stack: true, refreshed };
+    const entry = { marker, color, count: group.length, allInactive, stack: true, refreshed, promoColor };
     group.forEach(o => { leafletMarkers[o.id || o.url] = entry; });
     bounds.push([first.lat, first.lon]);
 }
@@ -1148,7 +1362,7 @@ function isRecentlyRefreshed(o) {
     return age >= 0 && age <= REFRESH_WINDOW_MS;
 }
 
-function buildRefreshBars(refreshDates, refreshCount, lastRefreshDate) {
+function buildRefreshBars(refreshDates, refreshCount, lastRefreshDate, refreshKinds) {
     if (!refreshCount || refreshCount === 0) return '';
 
     // Ostatnie 14 dni
@@ -1163,7 +1377,12 @@ function buildRefreshBars(refreshDates, refreshCount, lastRefreshDate) {
     const datesSet = new Set(refreshDates || []);
     const bars = days.map(d => {
         const hit = datesSet.has(d);
-        return '<div class="refresh-bar ' + (hit ? 'hit' : 'miss') + '" title="' + d + '"></div>';
+        if (!hit) return '<div class="refresh-bar miss" title="' + d + '"></div>';
+        // Rodzaj odświeżenia (API v1 profili, od 12.12.2026); starsze bez rodzaju
+        const rk = REFRESH_KIND_META[(refreshKinds || {})[d]];
+        return '<div class="refresh-bar hit' + (rk && (refreshKinds[d] === 'free') ? ' k-free' : '') + '"'
+            + (rk ? ' style="background:' + rk.c + '"' : '')
+            + ' title="' + d + (rk ? ' · ' + rk.label : '') + '"></div>';
     }).join('');
 
     // ISO "2026-07-14T14:48:33+02:00" → "14.07 14:48" (dzień.miesiąc, bez ogona strefy)
@@ -1234,7 +1453,7 @@ function verCard(v, offerId, vIndex, o) {
         + '</div>'
         // Pasek odświeżeń (14 dni) tylko dla wersji bieżącej — top-level refresh_dates
         // opisują właśnie ją (liczniki i daty resetują się przy zmianie adresu)
-        + (v.current && o ? buildRefreshBars(o.refresh_dates, o.refresh_count, o.last_refresh_date) : '')
+        + (v.current && o ? buildRefreshBars(o.refresh_dates, o.refresh_count, o.last_refresh_date, o.refresh_kinds) : '')
         + '</div>';
 }
 
@@ -1360,7 +1579,7 @@ function buildRow(o) {
         + titleChangeSub
         + (o.title ? '<div class="row-sub"><span class="ic">📝</span> ' + escHtml(o.title) + '</div>' : '')
         + '<div class="row-meta">'
-        + typeBadge + newBadge + refreshBadge + reaktBadge + addrBadge + titleBadge + inactiveBadge
+        + typeBadge + (o.active ? promoBadges(o) : '') + newBadge + refreshBadge + reaktBadge + addrBadge + titleBadge + inactiveBadge
         + '<span class="meta-txt">📅 ' + (o.first_seen || '—') + (!o.active && o.last_seen ? ' → ' + o.last_seen : '') + '</span>'
         + '<span class="meta-days ' + daysClass + '">⏳ ' + (o.days_active || 0) + ' dni</span>'
         + '<a class="olx-link" href="' + o.url + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">OLX ↗</a>'
@@ -1370,7 +1589,8 @@ function buildRow(o) {
         // Gdy są wersje — sekcja wersji zastępuje pojedynczy wykres/odświeżenia (każda wersja ma własne)
         + (hasVersions
             ? buildVersions(o)
-            : (hasHistory ? buildSparkline(o.price_history) : '') + buildRefreshBars(o.refresh_dates, o.refresh_count, o.last_refresh_date) + buildTitleHistory(o))
+            : (hasHistory ? buildSparkline(o.price_history) : '') + buildRefreshBars(o.refresh_dates, o.refresh_count, o.last_refresh_date, o.refresh_kinds) + buildTitleHistory(o))
+        + buildPromoTimeline(o)
         + '</div>';
 }
 
@@ -1772,6 +1992,7 @@ function renderProfile(key) {
     if (!prof.offers.length) {
         html = '<div class="empty">📭 Brak ogłoszeń z tego profilu</div>';
     } else {
+        html += buildPromoPanel(prof.offers.filter(isLublin));
         active.forEach(o => { html += buildRow(o); });
 
         if (archived.length > 0) {

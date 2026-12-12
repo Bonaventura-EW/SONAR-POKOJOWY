@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
 
 from address_parser_data import LUBLIN_DISTRICTS
+from promotion_tracker import classify_api_promotion
 
 # OLX potrafi zlokalizować ogłoszenie w dzielnicy Lublina jako osobnej
 # "miejscowości" (np. city="Szerokie"). Filtr profili musi je przepuszczać,
@@ -187,6 +188,8 @@ class OLXScraper:
         # listingu znaczy, że OLX zmienił format atrybucji i metryka
         # promowanych po cichu spadłaby do zera.
         self.promoted_stats = {'promoted': 0, 'attributed': 0, 'cards': 0}
+        # short_id → classify_api_promotion(...) z ostatniego skanu profili
+        self.profile_promotions: Dict[str, Dict] = {}
     
     @staticmethod
     def _listing_title_changed(existing: dict, offer: dict) -> bool:
@@ -983,40 +986,6 @@ class OLXScraper:
               f"zdjęte z OLX (404/410) odrzucone: {len(removed)}")
         return [o for o in offers if o['url'] not in removed]
 
-    @staticmethod
-    def _dump_promotion_probe(offers: List[Dict]) -> None:
-        """
-        SONDA (tymczasowa): zapisuje surową sekcję `promotion` z API v1 profili
-        do data/promotion_probe.json. Cel: ustalić, czy API rozróżnia typy
-        promocji (wyróżnienie 3/7/30 dni, strona główna 7 dni) i ich czas
-        trwania, zanim zaprojektujemy zapis historii. Z kontenerów chmurowych
-        API oddaje 403, więc dane da się zebrać tylko w skanie na runnerze.
-        Do usunięcia po decyzji o formacie. Nigdy nie przerywa skanu.
-        """
-        try:
-            from shared_utils import write_json_atomic, DATA_DIR
-            records, keys = [], set()
-            for o in offers:
-                api = o.get('_api_data') or {}
-                keys.update(api.keys())
-                records.append({
-                    'url': o['url'].split('?')[0],
-                    'profile': o.get('profile_key'),
-                    'promotion': api.get('promotion'),
-                    'pushup_time': api.get('pushup_time'),
-                    'last_refresh_time': api.get('last_refresh_time'),
-                    'valid_to_time': api.get('valid_to_time'),
-                    'created_time': api.get('created_time'),
-                })
-            write_json_atomic(DATA_DIR / 'promotion_probe.json', {
-                'generated': datetime.now(pytz.timezone('Europe/Warsaw')).isoformat(),
-                'api_top_level_keys': sorted(keys),
-                'offers': records,
-            })
-            print(f"   🔎 Sonda promocji: {len(records)} ofert → data/promotion_probe.json")
-        except Exception as e:  # sonda nie może zepsuć skanu
-            print(f"   ⚠️ Sonda promocji nie zapisana: {e}")
-
     def scrape_all_profiles(self, profiles_config: dict,
                             max_pages_per_profile: int = 10) -> List[Dict]:
         """
@@ -1055,7 +1024,13 @@ class OLXScraper:
         print(f"\n📊 Profile Faza 1: {len(all_raw)} unikalnych ofert ze wszystkich profili")
 
         all_raw = self._drop_removed_profile_offers(all_raw)
-        self._dump_promotion_probe(all_raw)
+        # Rodzaje promocji/odświeżeń z API (promotion_tracker) — mapa short_id → info,
+        # czytana przez main.py PO przetworzeniu ofert (niezależnie od kopii dictów w Fazie 2).
+        self.profile_promotions = {}
+        for o in all_raw:
+            m = re.search(r'-ID(\w+)\.html', o['url'])
+            if m:
+                self.profile_promotions[m.group(1)] = classify_api_promotion(o.get('_api_data') or {})
 
         if not all_raw:
             return []
