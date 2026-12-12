@@ -9,6 +9,10 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Sonda: typy promocji z API v1 profili (2026-12-12)
+- **cel**: Mateusz zaakceptował 3 warianty wizualizacji promocji (A plakietki na karcie + pierścień na pinezce, B oś czasu 30 dni, C dzienny wykres w Firmach), rozróżniające wyróżnienie 3/7/30 dni i stronę główną 7 dni. Dziś wiemy tylko „promowane tak/nie" z listingu, a sekcja `promotion` z API v1 profili była wyrzucana. Nie wiadomo, czy API niesie typ i czas trwania — z kontenera chmurowego API daje 403, więc sprawdzić da się tylko na runnerze.
+- **sonda (`scraper._dump_promotion_probe`, tymczasowa)**: po Fazie 1 profili zapisuje surowe `promotion`, `pushup_time`, `last_refresh_time`, `valid_to_time` i listę kluczy rekordu API do `data/promotion_probe.json` (nadpisywany co skan, commitowany razem z `data/`). Bez zmian workflow, błąd zapisu nie przerywa skanu. Do usunięcia po ustaleniu formatu `promotion_history`.
+
 ### Trend: dynamiczna oś Y w trybie „Rozbij" (2026-12-07)
 - **zgłoszenie Mateusza**: po przełączeniu głównego wykresu na „Rozbij — nowe / reaktywacje" skala stała od 200 i nie reagowała na wyłączenie pasma.
 - **przyczyna**: `stackedOptions()` w `docs/trend.html` dziedziczyło `yaxis` z trybu Suma — sztywne widełki dopasowane do linii Indeksu (min ≈ 200). Stos zaczyna się od 0, więc dolne pasmo było ucięte, a po wyłączeniu pasma skala zostawała pod sumą.
