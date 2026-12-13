@@ -13,6 +13,9 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 - **zgłoszenie Mateusza**: oferta bez zmiany adresu pokazuje ceny z datami, a oferta po zmianie adresu tylko „699 650 599 zł".
 - **diagnoza**: dwa renderery — `buildSparkline` (lista cena + data) i `verCard` (ceny zbite w linię). Dane z datami są w obu (`address_versions[].price_history[].date`), więc tylko front.
 - **fix (`docs/profile_tracker.html`, `verCard`)**: wariant A — ta sama lista cena + data i godzina co w zwykłej karcie (klasa `history-list`). Usunięta martwa klasa `.spark-prices`.
+### Firmy: oś Y w panelu „Promocje firmy" (2026-12-12)
+- **zgłoszenie Mateusza**: wykres C bez skali pionowej — nie widać, ile to „szczyt".
+- **fix (`docs/profile_tracker.html`, `buildPromoPanel`)**: lewa oś = liczba ofert z promocją (słupki), prawa = odświeżenia (linia, na niebiesko), przerywane linie siatki. Bez promocji w oknie zostaje jedna oś odświeżeń po lewej. Linia odświeżeń skalowana do 100% wysokości (było 92%), żeby trafiała w podziałkę.
 
 ### Firmy: rodzaje promocji i odświeżeń — warianty A, B, C (2026-12-12)
 - **zlecenie Mateusza**: rozróżnić wyróżnienie 3/7/30 dni i stronę główną 7 dni, odświeżenia osobno. Zaakceptowane wszystkie 3 warianty z makiety.
