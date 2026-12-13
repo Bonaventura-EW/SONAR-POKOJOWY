@@ -471,11 +471,19 @@
         .pp-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; color: #334155; margin-bottom: 8px; }
         .pp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
         .pp-legend i.ln { height: 3px; width: 14px; vertical-align: 2px; }
-        .pp-chart { position: relative; height: 130px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #cbd5e1; }
+        .pp-plot { display: flex; gap: 6px; margin-top: 18px; }
+        .pp-chart { position: relative; flex: 1; height: 130px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #cbd5e1; }
+        .pp-grid { position: absolute; left: 0; right: 0; border-top: 1px dashed #e2e8f0; pointer-events: none; }
+        .pp-y { position: relative; width: 24px; height: 130px; flex-shrink: 0; font-size: 9px; color: #64748b; font-variant-numeric: tabular-nums; }
+        .pp-y.l { text-align: right; }
+        .pp-y.r { color: #1d4ed8; }
+        .pp-y span { position: absolute; left: 0; right: 0; transform: translateY(50%); }
+        .pp-y b { position: absolute; top: -16px; left: -4px; right: -4px; font-weight: 600; white-space: nowrap; }
+        .pp-y.l b { text-align: right; }
         .pp-col { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; }
         .pp-col span { display: block; width: 100%; border-top: 1px solid #fff; box-sizing: border-box; }
         .pp-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-        .pp-axis { display: flex; justify-content: space-between; color: #64748b; font-size: 9px; margin-top: 3px; }
+        .pp-axis { display: flex; justify-content: space-between; color: #64748b; font-size: 9px; margin: 3px 30px 0; }
         .pp-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         .pp-table th, .pp-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #f1f5f9; }
         .pp-table th { color: #64748b; font-weight: 600; }
@@ -961,17 +969,28 @@ function buildPromoPanel(offers) {
     const maxRef = Math.max(1, ...refresh);
     html += '<div class="pp-legend">'
         + kinds.map(k => '<span><i style="background:' + promoMeta(k).bg + '"></i>' + escHtml(promoMeta(k).label) + '</span>').join('')
-        + '<span><i class="ln" style="background:' + REFRESH_UNKNOWN_C + '"></i>Odświeżenia (skala: max ' + maxRef + ')</span></div>';
-    html += '<div class="pp-chart">' + perDay.map((p, i) => {
+        + '<span><i class="ln" style="background:' + REFRESH_UNKNOWN_C + '"></i>Odświeżenia' + (kinds.length ? ' (prawa oś)' : '') + '</span></div>';
+    // Osie Y: lewa = liczba ofert z promocją (słupki), prawa = odświeżenia (linia).
+    // Bez promocji w oknie zostaje tylko oś odświeżeń — po lewej, by nie wisiała pusta kolumna.
+    const ticks = mx => mx <= 4 ? Array.from({ length: mx + 1 }, (_, i) => i) : [0, Math.round(mx / 2), mx];
+    const axis = (mx, side, title) => '<div class="pp-y ' + side + '"><b>' + title + '</b>'
+        + ticks(mx).map(t => '<span style="bottom:' + (t / mx * 100) + '%">' + t + '</span>').join('') + '</div>';
+    const hasPromo = kinds.length > 0;
+    const grid = ticks(hasPromo ? maxStack : maxRef).filter(t => t > 0)
+        .map(t => '<div class="pp-grid" style="bottom:' + (t / (hasPromo ? maxStack : maxRef) * 100) + '%"></div>').join('');
+    html += '<div class="pp-plot">'
+        + (hasPromo ? axis(maxStack, 'l', 'ofert') : axis(maxRef, 'l r', 'odśw.'))
+        + '<div class="pp-chart">' + grid + perDay.map((p, i) => {
         const tip = dm(days[i]) + ': ' + (kinds.filter(k => p[k]).map(k => promoMeta(k).label + ' ' + p[k]).join(', ') || 'bez promocji')
             + ' · odświeżeń ' + refresh[i];
         // column-reverse: pierwszy element na dole — najsłabsza promocja na dole stosu
         return '<div class="pp-col" title="' + escHtml(tip) + '">' + kinds.slice().reverse().map(k => p[k]
             ? '<span style="height:' + (p[k] / maxStack * 100) + '%;background:' + promoMeta(k).bg + '"></span>' : '').join('') + '</div>';
     }).join('');
-    const pts = refresh.map((r, i) => ((i + 0.5) / N * 100).toFixed(2) + ',' + (100 - r / maxRef * 92).toFixed(2)).join(' ');
+    const pts = refresh.map((r, i) => ((i + 0.5) / N * 100).toFixed(2) + ',' + (100 - r / maxRef * 100).toFixed(2)).join(' ');
     html += '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts
-        + '" fill="none" stroke="' + REFRESH_UNKNOWN_C + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
+        + '" fill="none" stroke="' + REFRESH_UNKNOWN_C + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>'
+        + (hasPromo ? axis(maxRef, 'r', 'odśw.') : '<div class="pp-y"></div>') + '</div>';
     html += '<div class="pp-axis"><span>' + dm(days[0]) + '</span><span>' + dm(days[10]) + '</span><span>'
         + dm(days[20]) + '</span><span>dziś</span></div>';
     if (kinds.length) {

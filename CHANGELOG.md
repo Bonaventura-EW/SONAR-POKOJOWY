@@ -9,6 +9,10 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Firmy: oś Y w panelu „Promocje firmy" (2026-12-12)
+- **zgłoszenie Mateusza**: wykres C bez skali pionowej — nie widać, ile to „szczyt".
+- **fix (`docs/profile_tracker.html`, `buildPromoPanel`)**: lewa oś = liczba ofert z promocją (słupki), prawa = odświeżenia (linia, na niebiesko), przerywane linie siatki. Bez promocji w oknie zostaje jedna oś odświeżeń po lewej. Linia odświeżeń skalowana do 100% wysokości (było 92%), żeby trafiała w podziałkę.
+
 ### Firmy: rodzaje promocji i odświeżeń — warianty A, B, C (2026-12-12)
 - **zlecenie Mateusza**: rozróżnić wyróżnienie 3/7/30 dni i stronę główną 7 dni, odświeżenia osobno. Zaakceptowane wszystkie 3 warianty z makiety.
 - **diagnoza (sonda `data/promotion_probe.json`, 12.12 14:17)**: samo `promotion` z API v1 to flagi bez czasu trwania (`top_ad`, `highlighted`, `premium_ad_page`…). Typ z długością siedzi w **`promotions_applied`** (np. `{"bundle_optimum": ["topad7", "pushup_automatic"]}`) — tak robi to SZPERACZ (`classify_api_promotion`). `premium_ad_page` (7 z 32 ofert) to płatny wygląd strony, NIE promocja widoczności. Sonda usunięta.
