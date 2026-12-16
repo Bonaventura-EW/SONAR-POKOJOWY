@@ -1,35 +1,53 @@
 {
   "system": "sonar",
   "version": "1.0.0",
-  "generatedAt": "2026-12-16T09:48:29.741315+01:00",
+  "generatedAt": "2026-12-16T15:38:24.344230+01:00",
   "status": {
-    "current": "operational",
+    "current": "degraded",
     "isHealthy": true,
     "hasErrors": false,
     "errorMessages": [],
-    "hasAlerts": false,
-    "alertLevel": "none"
+    "hasAlerts": true,
+    "alertLevel": "warning"
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "type": "favorites_stale",
+      "severity": "warning",
+      "scanId": "2026-12-16T15-37-12",
+      "message": "1 z 29 ulubionych ofert bez pomiaru — odświeżenia, cena i status na zakładce Ulubione są nieaktualne (ostatni pomiar: 2026-12-16T15:37).",
+      "details": {
+        "tracked": 29,
+        "measured": 28,
+        "failed": 1,
+        "failedIds": [
+          "1biJym"
+        ],
+        "lastSnapshotAt": "2026-12-16T15:37:12.588627+01:00",
+        "hoursSinceSnapshot": 0.0,
+        "checkedAt": "2026-12-16T15:37:12.588627+01:00"
+      }
+    }
+  ],
   "lastScan": {
-    "id": "2026-12-16T09-46-01",
-    "timestamp": "2026-12-16T09:46:01.373972+01:00",
-    "endTimestamp": "2026-12-16T09:47:13.484370+01:00",
-    "durationSeconds": 72.11,
-    "durationFormatted": "1m 12s",
+    "id": "2026-12-16T15-34-44",
+    "timestamp": "2026-12-16T15:34:44.651461+01:00",
+    "endTimestamp": "2026-12-16T15:36:43.863802+01:00",
+    "durationSeconds": 119.19,
+    "durationFormatted": "1m 59s",
     "uiStatus": "success",
     "rawStatus": "completed",
     "offers": {
-      "found": 394,
-      "processed": 372,
-      "new": 0,
+      "found": 405,
+      "processed": 381,
+      "new": 3,
       "deactivated": null,
-      "updated": 372,
-      "active": 354,
-      "inactive": 3330
+      "updated": 378,
+      "active": 358,
+      "inactive": 3329
     },
     "skipped": {
-      "noAddress": 17,
+      "noAddress": 19,
       "noPrice": 2,
       "noCoords": 3,
       "duplicates": 0
@@ -44,12 +62,12 @@
       "21:00"
     ],
     "timezone": "Europe/Warsaw",
-    "nextScanAt": "2026-12-16T15:00:00+01:00"
+    "nextScanAt": "2026-12-16T21:00:00+01:00"
   },
   "statistics": {
     "totalScans": 100,
     "successRate": 95.0,
-    "avgDurationSeconds": 73.07,
-    "avgOffersFound": 444.8
+    "avgDurationSeconds": 73.64,
+    "avgOffersFound": 443.3
   }
 }
