@@ -1,32 +1,50 @@
 {
   "system": "sonar",
   "version": "1.0.0",
-  "generatedAt": "2026-12-18T09:35:33.033969+01:00",
+  "generatedAt": "2026-12-18T13:02:42.338504+01:00",
   "status": {
-    "current": "operational",
+    "current": "degraded",
     "isHealthy": true,
     "hasErrors": false,
     "errorMessages": [],
-    "hasAlerts": false,
-    "alertLevel": "none"
+    "hasAlerts": true,
+    "alertLevel": "warning"
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "type": "favorites_stale",
+      "severity": "warning",
+      "scanId": "2026-12-18T13-01-51",
+      "message": "1 z 29 ulubionych ofert bez pomiaru — odświeżenia, cena i status na zakładce Ulubione są nieaktualne (ostatni pomiar: 2026-12-18T09:35).",
+      "details": {
+        "tracked": 29,
+        "measured": 28,
+        "failed": 1,
+        "failedIds": [
+          "1cvfNu"
+        ],
+        "lastSnapshotAt": "2026-12-18T09:35:01.153489+01:00",
+        "hoursSinceSnapshot": 3.5,
+        "checkedAt": "2026-12-18T13:01:51.810030+01:00"
+      }
+    }
+  ],
   "lastScan": {
-    "id": "2026-12-18T09-32-42",
-    "timestamp": "2026-12-18T09:32:42.046732+01:00",
-    "endTimestamp": "2026-12-18T09:34:15.098518+01:00",
-    "durationSeconds": 93.04,
-    "durationFormatted": "1m 33s",
+    "id": "2026-12-18T13-00-28",
+    "timestamp": "2026-12-18T13:00:28.418858+01:00",
+    "endTimestamp": "2026-12-18T13:01:32.554674+01:00",
+    "durationSeconds": 64.13,
+    "durationFormatted": "1m 4s",
     "uiStatus": "success",
     "rawStatus": "completed",
     "offers": {
-      "found": 380,
-      "processed": 358,
+      "found": 378,
+      "processed": 356,
       "new": 0,
       "deactivated": null,
-      "updated": 358,
-      "active": 338,
-      "inactive": 3351
+      "updated": 356,
+      "active": 336,
+      "inactive": 3353
     },
     "skipped": {
       "noAddress": 18,
@@ -49,7 +67,7 @@
   "statistics": {
     "totalScans": 100,
     "successRate": 95.0,
-    "avgDurationSeconds": 73.99,
-    "avgOffersFound": 429.8
+    "avgDurationSeconds": 73.91,
+    "avgOffersFound": 428.5
   }
 }
