@@ -1,92 +1,5 @@
 [
   {
-    "timestamp": "2026-11-19T12:17:22.859064+01:00",
-    "status": "warning",
-    "phases": {
-      "scraping": {
-        "duration": 0.46,
-        "details": {
-          "offers_found": 0,
-          "max_pages": 50
-        }
-      },
-      "profile_scraping": {
-        "duration": 5.35,
-        "details": {
-          "profiles": 10,
-          "profile_offers": 31,
-          "new_from_profiles": 31,
-          "tagged_existing": 0
-        }
-      },
-      "processing": {
-        "duration": 1.34,
-        "details": {
-          "processed": 30,
-          "skipped_no_address": 1,
-          "skipped_no_price": 0,
-          "skipped_no_coords": 0,
-          "skipped_duplicate": 0,
-          "skipped_excluded": 0,
-          "skipped_price_outlier": 0,
-          "skipped_processing_error": 0
-        }
-      },
-      "geocoding": {
-        "duration": 1.33,
-        "details": {
-          "geocoded_addresses": 30
-        }
-      },
-      "address_corrections": {
-        "duration": 0.0,
-        "details": {
-          "corrected": 0,
-          "upgraded": 0
-        }
-      }
-    },
-    "stats": {
-      "raw_offers": 31,
-      "processed": 30,
-      "new": 0,
-      "updated": 30,
-      "reactivated": 0,
-      "total_in_db": 3527,
-      "active": 426,
-      "inactive": 3101,
-      "skipped_no_address": 1,
-      "skipped_no_price": 0,
-      "skipped_no_coords": 0,
-      "skipped_duplicate": 0,
-      "skipped_excluded": 0,
-      "skipped_price_outlier": 0,
-      "verification": {
-        "verified": 50,
-        "reactivated": 0,
-        "kept_alive": 0,
-        "confirmed_inactive": 50,
-        "errors": 0
-      }
-    },
-    "errors": [
-      {
-        "timestamp": "2026-11-19T12:17:30.480412+01:00",
-        "message": "SCRAPE_PARTIAL: scraper zwrócił tylko 31 ofert (baza: 426 aktywnych, próg: 127). Prawdopodobna blokada OLX lub awaria scrapera."
-      }
-    ],
-    "end_timestamp": "2026-11-19T12:17:35.791492+01:00",
-    "total_duration": 12.93,
-    "performance": {
-      "offers_per_second": 2.4,
-      "pages_scanned": 50,
-      "geocoding_duration": 1.33,
-      "geocoding_per_address": 0.04,
-      "scraping_per_page": 0.01,
-      "processing_success_rate": 96.8
-    }
-  },
-  {
     "timestamp": "2026-11-19T12:20:36.315580+01:00",
     "status": "warning",
     "phases": {
@@ -8222,6 +8135,88 @@
       "geocoding_per_address": 0.01,
       "scraping_per_page": 0.67,
       "processing_success_rate": 94.1
+    }
+  },
+  {
+    "timestamp": "2026-12-23T09:44:34.591198+01:00",
+    "status": "completed",
+    "phases": {
+      "scraping": {
+        "duration": 21.94,
+        "details": {
+          "offers_found": 361,
+          "max_pages": 50
+        }
+      },
+      "profile_scraping": {
+        "duration": 6.51,
+        "details": {
+          "profiles": 10,
+          "profile_offers": 31,
+          "new_from_profiles": 7,
+          "tagged_existing": 24
+        }
+      },
+      "processing": {
+        "duration": 2.5,
+        "details": {
+          "processed": 345,
+          "skipped_no_address": 16,
+          "skipped_no_price": 3,
+          "skipped_no_coords": 4,
+          "skipped_duplicate": 0,
+          "skipped_excluded": 0,
+          "skipped_price_outlier": 0,
+          "skipped_processing_error": 0
+        }
+      },
+      "geocoding": {
+        "duration": 2.45,
+        "details": {
+          "geocoded_addresses": 345
+        }
+      },
+      "address_corrections": {
+        "duration": 0.0,
+        "details": {
+          "corrected": 0,
+          "upgraded": 0
+        }
+      }
+    },
+    "stats": {
+      "raw_offers": 368,
+      "processed": 345,
+      "new": 0,
+      "updated": 345,
+      "reactivated": 2,
+      "total_in_db": 3700,
+      "active": 327,
+      "inactive": 3373,
+      "skipped_no_address": 16,
+      "skipped_no_price": 3,
+      "skipped_no_coords": 4,
+      "skipped_duplicate": 0,
+      "skipped_excluded": 0,
+      "skipped_price_outlier": 0,
+      "verification": {
+        "verified": 50,
+        "reactivated": 0,
+        "kept_alive": 0,
+        "confirmed_inactive": 50,
+        "errors": 0
+      }
+    },
+    "errors": [],
+    "end_timestamp": "2026-12-23T09:45:17.299886+01:00",
+    "total_duration": 42.7,
+    "performance": {
+      "offers_per_second": 8.62,
+      "pages_scanned": 50,
+      "geocoding_duration": 2.45,
+      "geocoding_per_address": 0.01,
+      "scraping_per_page": 0.44,
+      "processing_success_rate": 93.8
     }
   }
 ]
