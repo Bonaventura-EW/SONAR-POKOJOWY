@@ -1,32 +1,48 @@
 {
   "system": "sonar",
   "version": "1.0.0",
-  "generatedAt": "2026-12-23T17:25:28.391806+01:00",
+  "generatedAt": "2026-12-23T21:42:37.692199+01:00",
   "status": {
-    "current": "operational",
+    "current": "degraded",
     "isHealthy": true,
     "hasErrors": false,
     "errorMessages": [],
-    "hasAlerts": false,
-    "alertLevel": "none"
+    "hasAlerts": true,
+    "alertLevel": "warning"
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "type": "favorites_stale",
+      "severity": "warning",
+      "scanId": "2026-12-23T21-42-18",
+      "message": "Ulubione bez pomiaru od 24.0 h — odświeżenia, cena i status na zakładce Ulubione są nieaktualne (ostatni pomiar: 2026-12-22T21:45).",
+      "details": {
+        "tracked": 29,
+        "measured": 29,
+        "failed": 0,
+        "failedIds": [],
+        "lastSnapshotAt": "2026-12-22T21:45:13.536571+01:00",
+        "hoursSinceSnapshot": 24.0,
+        "checkedAt": "2026-12-23T21:42:18.887307+01:00"
+      }
+    }
+  ],
   "lastScan": {
-    "id": "2026-12-23T17-23-32",
-    "timestamp": "2026-12-23T17:23:32.296253+01:00",
-    "endTimestamp": "2026-12-23T17:24:34.185120+01:00",
-    "durationSeconds": 61.88,
-    "durationFormatted": "1m 1s",
+    "id": "2026-12-23T21-40-38",
+    "timestamp": "2026-12-23T21:40:38.341497+01:00",
+    "endTimestamp": "2026-12-23T21:41:55.461420+01:00",
+    "durationSeconds": 77.11,
+    "durationFormatted": "1m 17s",
     "uiStatus": "success",
     "rawStatus": "completed",
     "offers": {
-      "found": 357,
-      "processed": 335,
+      "found": 356,
+      "processed": 334,
       "new": 0,
       "deactivated": null,
-      "updated": 335,
-      "active": 321,
-      "inactive": 3379
+      "updated": 334,
+      "active": 319,
+      "inactive": 3381
     },
     "skipped": {
       "noAddress": 15,
@@ -44,12 +60,12 @@
       "21:00"
     ],
     "timezone": "Europe/Warsaw",
-    "nextScanAt": "2026-12-23T21:00:00+01:00"
+    "nextScanAt": "2026-12-24T09:00:00+01:00"
   },
   "statistics": {
     "totalScans": 100,
-    "successRate": 98.0,
-    "avgDurationSeconds": 72.06,
-    "avgOffersFound": 408.6
+    "successRate": 99.0,
+    "avgDurationSeconds": 72.27,
+    "avgOffersFound": 411.6
   }
 }
