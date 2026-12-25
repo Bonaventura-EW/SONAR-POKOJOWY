@@ -282,7 +282,36 @@ def test_api_alert():
                 encoding='utf-8')
             check("świeży pomiar = brak alertu", gen._favorites_alert() is None)
 
-            # f) brak ulubionych w ogóle — nie ma o co bić na alarm
+            # f) wszystkie zdjęte z OLX: komunikat zamiast fałszywej awarii (25.12.2026)
+            old = (now - timedelta(days=3)).isoformat()
+
+            def tracked(*statuses):
+                (tmp / 'favorites_tracking.json').write_text(json.dumps(
+                    {f'id{i}': {'snapshots': [{'ts': old, 'status': s}]}
+                     for i, s in enumerate(statuses)}), encoding='utf-8')
+
+            def kind():
+                alert = gen._favorites_alert()
+                return alert and alert['type']
+
+            fresh = dict(checked_at=now.isoformat(), tracked=2, measured=2, failed=0,
+                         failed_ids=[], last_snapshot_at=old)
+            status(**fresh)
+            tracked('removed', 'removed')
+            check("wszystkie zdjęte = favorites_all_removed", kind() == 'favorites_all_removed', str(kind()))
+            check("komunikat mówi, że zniknęły", 'zniknęły z OLX' in gen._favorites_alert()['message'])
+            gen.alerts = [gen._favorites_alert()]
+            check("komunikat nie jest awarią systemu", not gen._has_problem_alerts())
+            tracked('removed', 'active')
+            check("jedna żywa i stary pomiar = dalej favorites_stale", kind() == 'favorites_stale', str(kind()))
+            tracked('removed', 'removed')
+            status(**dict(fresh, checked_at=old))
+            check("tracker milczy od 3 dni = favorites_stale", kind() == 'favorites_stale', str(kind()))
+            status(**dict(fresh, measured=1, failed=1, failed_ids=['id1']))
+            check("błąd pomiaru = favorites_stale", kind() == 'favorites_stale', str(kind()))
+            (tmp / 'favorites_status.json').unlink()
+
+            # g) brak ulubionych w ogóle — nie ma o co bić na alarm
             (tmp / 'favorites_tracking.json').unlink()
             check("brak ulubionych = brak alertu", gen._favorites_alert() is None)
         finally:

@@ -9,6 +9,11 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Komunikat „wszystkie ulubione zniknęły z OLX" zamiast fałszywej awarii (2026-12-25)
+- **zgłoszenie Mateusza** po diagnozie: `status.json` od 22.12 krzyczał `favorites_stale` („bez pomiaru od 66 h"), choć tracker działał. Wszystkie 29 ulubionych zdjęto z OLX, a zdjęta oferta nie dostaje nowych pomiarów, więc ich wiek rósł bez końca.
+- **fix (`src/api_generator.py`)**: nowy alert `favorites_all_removed`, gdy każda ulubiona ma status `removed`, a tracker sprawdził komplet w ostatnich 24 h bez błędów. Severity `warning` (aplikacja zna tylko `warning`/`critical`), ale nie psuje `status.current` ani `health.json`. Gdy tracker milknie albo coś padło, dalej leci `favorites_stale`.
+- **testy**: 6 nowych asercji w `test_favorites.py`.
+
 ### Ochrona bazy przed cichym wyzerowaniem + fałszywe zmiany tytułu (2026-12-25)
 - **źródło**: audyt repo, punkty 1 i 2 zlecone przez Mateusza.
 - **uszkodzony `offers.json` (`main._load_database`)**: nieczytelny plik dawał po cichu pustą bazę, a skan nadpisywał nią historię (symulacja: 3700 → 330 ofert, `completed`, zero błędów). Teraz leci `DatabaseCorruptedError`, plik zostaje nietknięty, w `scan_history` ląduje `failed` + `DB_CORRUPTED`, a `status.json` pokazuje `down` i krytyczny alert `database_corrupted`. Skany stoją do czasu przywrócenia pliku z gita. Brak pliku nadal = świeży start.
