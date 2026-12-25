@@ -164,7 +164,6 @@ SONAR-{POKOJOWY|MIESZKANIOWY}/
 │   ├── monitoring_generator.py      # → docs/monitoring_data.json
 │   ├── api_generator.py             # → docs/api/{status,history,health}.json
 │   ├── scan_logger.py               # Zapis statystyk skanu
-│   ├── quick_scan.py                # Szybki test (mniej stron)
 │   └── remove_listing.py            # Manualne usuwanie z bazy
 │
 ├── data/                            # Źródło prawdy (commitowane)

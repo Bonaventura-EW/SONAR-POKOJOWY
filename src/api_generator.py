@@ -36,6 +36,11 @@ class APIGenerator:
     # 3×/dobę, więc doba bez pomiaru to już trzy przepadnięte przebiegi.
     FAVORITES_STALE_WARNING_H = 24
     FAVORITES_STALE_CRITICAL_H = 72
+
+    # Alerty informacyjne: trafiają do banera, ale nie znaczą, że coś nie działa,
+    # więc nie psują `status.current` ani health.json. Severity i tak "warning",
+    # bo aplikacja zna tylko "warning" | "critical".
+    INFO_ALERT_TYPES = {"favorites_all_removed"}
     
     def __init__(self, output_dir: str = "../docs/api"):
         self.output_dir = Path(output_dir)
@@ -70,6 +75,7 @@ class APIGenerator:
 
         Typy alertów:
         - partial_scrape     — main.py zablokował dezaktywację (SCRAPE_PARTIAL/BLOCKED)
+        - database_corrupted — offers.json nieczytelny, skan przerwany (DB_CORRUPTED)
         - mass_deactivation  — nienormalnie dużo ofert wypadło w jednym skanie
         - scrape_drop        — scrape dużo mniejszy niż mediana ostatnich skanów
 
@@ -95,6 +101,20 @@ class APIGenerator:
                     "scanId": scan_id,
                     "message": "Częściowy scrape OLX — dezaktywacja ofert wstrzymana. "
                                "Dane z tego skanu są niepełne.",
+                    "details": {"reason": msg}
+                })
+                break
+
+        # 1b. offers.json nieczytelny — skan przerwany, baza nietknięta (main.py)
+        for err in last.get('errors', []):
+            msg = str(err.get('message', ''))
+            if msg.startswith('DB_CORRUPTED'):
+                alerts.append({
+                    "type": "database_corrupted",
+                    "severity": "critical",
+                    "scanId": scan_id,
+                    "message": "Plik bazy offers.json jest uszkodzony — skany wstrzymane "
+                               "do czasu przywrócenia go z historii gita.",
                     "details": {"reason": msg}
                 })
                 break
@@ -167,6 +187,11 @@ class APIGenerator:
         alerts.sort(key=lambda a: 0 if a['severity'] == 'critical' else 1)
         return alerts
 
+    def _has_problem_alerts(self) -> bool:
+        """Czy jest alert o realnym problemie (nie tylko informacyjny)?"""
+        return any(a['type'] not in self.INFO_ALERT_TYPES
+                   for a in getattr(self, 'alerts', []))
+
     @staticmethod
     def _read_json(path: Path, default=None):
         try:
@@ -174,6 +199,42 @@ class APIGenerator:
                 return json.load(f)
         except (OSError, ValueError):
             return default if default is not None else {}
+
+    def _favorites_all_removed_alert(self, status: Dict) -> Optional[Dict]:
+        """
+        Wszystkie ulubione zniknęły z OLX — to nie awaria pomiaru, tylko pusta lista.
+
+        Zdjęta oferta nie dostaje nowych snapshotów, więc przy komplecie zdjętych
+        wiek ostatniego pomiaru rośnie bez końca i `favorites_stale` krzyczał
+        fałszywie (22–25.12.2026). Warunek: tracker NIEDAWNO sprawdził komplet
+        i nic mu nie padło — inaczej decyduje zwykły alert o pomiarze.
+        """
+        tracking = self._read_json(DATA_DIR / 'favorites_tracking.json')
+        favorites = self._read_json(DATA_DIR / 'favorites.json').get('favorites')
+        ids = [f.get('short_id') for f in favorites] if favorites else list(tracking)
+        if not ids or status.get('failed'):
+            return None
+        for short_id in ids:
+            snapshots = (tracking.get(short_id) or {}).get('snapshots') or []
+            if not snapshots or snapshots[-1].get('status') != 'removed':
+                return None
+
+        checked_at = status.get('checked_at') or ''
+        try:
+            age = datetime.now(self.tz) - datetime.fromisoformat(checked_at)
+        except (TypeError, ValueError):
+            return None
+        if age.total_seconds() / 3600 >= self.FAVORITES_STALE_WARNING_H:
+            return None
+
+        return {
+            "type": "favorites_all_removed",
+            "severity": "warning",
+            "scanId": checked_at[:19].replace(':', '-'),
+            "message": f"Wszystkie ulubione oferty ({len(ids)}) zniknęły z OLX — "
+                       f"dodaj nowe, żeby dalej je śledzić.",
+            "details": {"removed": len(ids), "checkedAt": checked_at}
+        }
 
     def _favorites_alert(self) -> Optional[Dict]:
         """
@@ -187,6 +248,9 @@ class APIGenerator:
         na pomiarze z 05.11 15:04. Sześć dni ciszy.
         """
         status = self._read_json(DATA_DIR / 'favorites_status.json')
+        all_removed = self._favorites_all_removed_alert(status)
+        if all_removed:
+            return all_removed
         last_at = status.get('last_snapshot_at')
         if not last_at:
             tracking = self._read_json(DATA_DIR / 'favorites_tracking.json')
@@ -342,7 +406,7 @@ class APIGenerator:
         # Określ status systemu
         alerts = getattr(self, 'alerts', [])
         system_status = self._determine_system_status(last_scan, statistics)
-        if alerts and system_status == "operational":
+        if self._has_problem_alerts() and system_status == "operational":
             system_status = "degraded"
         has_critical = any(a['severity'] == 'critical' for a in alerts)
 
@@ -434,7 +498,7 @@ class APIGenerator:
             health_status = "stale"
         elif has_critical:
             health_status = "critical"
-        elif alerts:
+        elif self._has_problem_alerts():
             health_status = "warning"
         else:
             health_status = "ok"

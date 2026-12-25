@@ -21,6 +21,7 @@ import threading
 
 from address_parser_data import LUBLIN_DISTRICTS
 from promotion_tracker import classify_api_promotion
+from title_utils import titles_differ
 
 # OLX potrafi zlokalizować ogłoszenie w dzielnicy Lublina jako osobnej
 # "miejscowości" (np. city="Szerokie"). Filtr profili musi je przepuszczać,
@@ -206,12 +207,7 @@ class OLXScraper:
         doklejone na końcu "Lublin" (og:title ze strony oferty ma miasto, tytuł
         z listingu nie — bez tego KAŻDA oferta byłaby pobierana co scan).
         """
-        def norm(t):
-            t = ' '.join((t or '').lower().split())
-            return re.sub(r'[\s,–-]*lublin$', '', t).strip()
-
-        old, new = norm(existing.get('title')), norm(offer.get('title'))
-        return bool(old) and bool(new) and old != new
+        return titles_differ(existing.get('title'), offer.get('title'))
 
     # ROTACYJNE ODŚWIEŻANIE OPISÓW — ile ofert na skan i od jakiego wieku odczytu.
     # Koszt ZMIERZONY na produkcji (07.09.2026): +47 s na skan przy budżecie 40,

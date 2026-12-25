@@ -57,7 +57,7 @@ src/                      ← cały backend Python (uruchamiane z poziomu `src/`
 ├── profile_generator.py
 ├── offer_tagger.py
 ├── scan_logger.py
-└── (pomocnicze: quick_scan, retry_none_cache, cleanup_*, skipped_*)
+└── (pomocnicze: retry_none_cache, cleanup_*, skipped_*)
 
 data/                     ← źródło prawdy
 ├── offers.json           ← główna baza ofert (NIGDY nie edytuj ręcznie bez backupu)
