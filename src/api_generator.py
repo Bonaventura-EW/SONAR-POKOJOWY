@@ -70,6 +70,7 @@ class APIGenerator:
 
         Typy alertów:
         - partial_scrape     — main.py zablokował dezaktywację (SCRAPE_PARTIAL/BLOCKED)
+        - database_corrupted — offers.json nieczytelny, skan przerwany (DB_CORRUPTED)
         - mass_deactivation  — nienormalnie dużo ofert wypadło w jednym skanie
         - scrape_drop        — scrape dużo mniejszy niż mediana ostatnich skanów
 
@@ -95,6 +96,20 @@ class APIGenerator:
                     "scanId": scan_id,
                     "message": "Częściowy scrape OLX — dezaktywacja ofert wstrzymana. "
                                "Dane z tego skanu są niepełne.",
+                    "details": {"reason": msg}
+                })
+                break
+
+        # 1b. offers.json nieczytelny — skan przerwany, baza nietknięta (main.py)
+        for err in last.get('errors', []):
+            msg = str(err.get('message', ''))
+            if msg.startswith('DB_CORRUPTED'):
+                alerts.append({
+                    "type": "database_corrupted",
+                    "severity": "critical",
+                    "scanId": scan_id,
+                    "message": "Plik bazy offers.json jest uszkodzony — skany wstrzymane "
+                               "do czasu przywrócenia go z historii gita.",
                     "details": {"reason": msg}
                 })
                 break

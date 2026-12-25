@@ -23,9 +23,14 @@ from geocoder import Geocoder
 from duplicate_detector import DuplicateDetector
 from scan_logger import ScanLogger
 from shared_utils import write_json_atomic, DATA_DIR
+from title_utils import titles_differ, cleaner_title
 import index_history
 import price_history
 import promotion_tracker
+
+class DatabaseCorruptedError(RuntimeError):
+    """offers.json istnieje, ale nie da się go odczytać (ucięty zapis, konflikt gita)."""
+
 
 class SonarPokojowy:
     # Hierarchia precyzji adresu — im wyżej, tym lepszy marker. Używane przy
@@ -56,7 +61,15 @@ class SonarPokojowy:
         self._addr_upgrades_count = 0
         
         # Wczytaj istniejącą bazę
-        self.database = self._load_database()
+        try:
+            self.database = self._load_database()
+        except DatabaseCorruptedError as e:
+            # Padamy PRZED run_scan, więc sami zostawiamy ślad w scan_history —
+            # inaczej status.json dalej mówiłby `operational` o poprzednim skanie.
+            self.scan_logger.start_scan()
+            self.scan_logger.log_error(f"DB_CORRUPTED: {e}")
+            self.scan_logger.end_scan('failed')
+            raise
 
         # Inicjalizuj scraper Z istniejącymi ofertami (inteligentne pomijanie)
         existing_offers = self._build_existing_offers_index()
@@ -156,16 +169,22 @@ class SonarPokojowy:
         return threshold
 
     def _load_database(self) -> Dict:
-        """Wczytuje bazę danych z JSON."""
-        if self.data_file.exists():
-            try:
-                with open(self.data_file, 'r', encoding='utf-8') as f:
-                    return json.load(f)
-            except json.JSONDecodeError:
-                print("⚠️ Uszkodzony plik bazy danych, tworzę nowy")
-                return self._create_empty_database()
-        else:
+        """Wczytuje bazę danych z JSON. Brak pliku = świeży start (pusta baza).
+
+        Plik, który ISTNIEJE, ale jest nieczytelny, przerywa skan. Wcześniej
+        powstawała po cichu pusta baza i skan nadpisywał nią całą historię
+        (symulacja 25.12.2026: 3700 → 330 ofert, status `completed`, zero błędów).
+        """
+        if not self.data_file.exists():
             return self._create_empty_database()
+        try:
+            with open(self.data_file, 'r', encoding='utf-8') as f:
+                database = json.load(f)
+        except (OSError, ValueError) as e:  # ValueError: zły JSON i złe UTF-8
+            raise DatabaseCorruptedError(f"{self.data_file.name} nieczytelny: {e}") from e
+        if not isinstance(database, dict) or not isinstance(database.get('offers'), list):
+            raise DatabaseCorruptedError(f"{self.data_file.name}: brak listy 'offers'")
+        return database
     
     def _create_empty_database(self) -> Dict:
         """Tworzy pustą strukturę bazy danych."""
@@ -599,11 +618,15 @@ class SonarPokojowy:
         # 5. Stwórz ID z URL (unikalne)
         offer_id = raw_offer['url'].split('/')[-1].split('.')[0]
 
-        # Tytuł ogłoszenia — czysty og:title (fallback: title z listingu). Do wyświetlania
+        # Tytuł ogłoszenia — og:title (fallback: title z listingu), ale gdy oba to ten sam
+        # tytuł, bierzemy zapis bez doklejonego przez OLX „Lublin". Do wyświetlania
         # i śledzenia zmian tytułu (title_versions). NIE mylić z raw_offer['title'],
         # którego używa parser adresu.
         _now_iso = datetime.now(self.tz).isoformat()
-        _title0 = (raw_offer.get('og_title') or raw_offer.get('title') or '').strip()
+        _listing_title = (raw_offer.get('title') or '').strip()
+        _title0 = (raw_offer.get('og_title') or _listing_title).strip()
+        if not titles_differ(_title0, _listing_title):
+            _title0 = cleaner_title(_title0, _listing_title)
 
         return {
             'id': offer_id,
@@ -712,12 +735,9 @@ class SonarPokojowy:
 
     def _title_changed(self, old_title: str, new_title: str) -> bool:
         """Czy tytuł realnie się zmienił? Ignoruje szum: wielkość liter,
-        wielokrotne spacje, otaczające białe znaki. Drobne różnice zapisu OLX
-        (np. podwójna spacja) NIE są zmianą tytułu."""
-        def norm(t: str) -> str:
-            return ' '.join((t or '').lower().split())
-        o, n = norm(old_title), norm(new_title)
-        return bool(o) and bool(n) and o != n
+        wielokrotne spacje, otaczające białe znaki oraz „Lublin" doklejane przez
+        OLX w og:title (listing go nie ma) — patrz title_utils."""
+        return titles_differ(old_title, new_title)
 
     def _source_text_changed(self, existing: Dict, new_data: Dict) -> bool:
         """Czy zmienił się TEKST, z którego wyciągamy adres (tytuł + opis)?
@@ -1074,7 +1094,11 @@ class SonarPokojowy:
                 existing['title_change_count'] = existing.get('title_change_count', 0) + 1
                 existing['title_changed_at'] = now
                 print(f"      📝 Zmiana tytułu: '{old_title[:40]}…' → '{new_title[:40]}…'")
-            # else: tytuł bez zmian
+            elif cleaner_title(old_title, new_title) != old_title:
+                # Ten sam tytuł, tylko bez dopisku miasta — popraw zapis, nie licz zmiany
+                existing['title'] = new_title
+                if existing.get('title_versions'):
+                    existing['title_versions'][-1]['title'] = new_title
 
         # Aktualizuj last_seen
         existing['last_seen'] = now

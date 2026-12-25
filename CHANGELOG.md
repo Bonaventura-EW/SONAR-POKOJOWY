@@ -9,6 +9,15 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Ochrona bazy przed cichym wyzerowaniem + fałszywe zmiany tytułu (2026-12-25)
+- **źródło**: audyt repo, punkty 1 i 2 zlecone przez Mateusza.
+- **uszkodzony `offers.json` (`main._load_database`)**: nieczytelny plik dawał po cichu pustą bazę, a skan nadpisywał nią historię (symulacja: 3700 → 330 ofert, `completed`, zero błędów). Teraz leci `DatabaseCorruptedError`, plik zostaje nietknięty, w `scan_history` ląduje `failed` + `DB_CORRUPTED`, a `status.json` pokazuje `down` i krytyczny alert `database_corrupted`. Skany stoją do czasu przywrócenia pliku z gita. Brak pliku nadal = świeży start.
+- **usunięty `src/quick_scan.py`**: zerował bazę i zapisywał tylko oferty z 5 stron (symulacja: 3700 → 60).
+- **fałszywe zmiany tytułu**: og:title strony oferty to „X Lublin", listing podaje „X". Scraper to ignorował, `main._title_changed` nie, więc każdy przeskok źródła był „zmianą tytułu", a przy okazji mógł zakwalifikować korektę parsera jako przeprowadzkę (`_source_text_changed`). Wspólna reguła w nowym `src/title_utils.py` (ścina też podwójne „Lublin Lublin"); zapisujemy wersję bez dopisku.
+- **dane**: `scripts/cleanup_title_versions.py` skleił fałszywe wpisy w 2488 ofertach: **26 391 → 1124** zmian, w Firmach 1376 → 203, plakietek 243 → 114. `offers.json` 17 → 11,6 MB. Pozostałe pola i `docs/data.json` bez zmian. Backup zmienionych pól: `data/backups/title_versions.backup_*.json.gz`.
+- **nieruszone**: ewentualne wcześniejsze fałszywe „przeprowadzki" w `versions[]`.
+- **testy**: nowy `test_database_and_titles.py`; golden bez regresji. Nowy test nie jest jeszcze w `tests.yml` (osobny krok audytu).
+
 ### Firmy: daty zmian cen w kartach wersji adresu (2026-12-12)
 - **zgłoszenie Mateusza**: oferta bez zmiany adresu pokazuje ceny z datami, a oferta po zmianie adresu tylko „699 650 599 zł".
 - **diagnoza**: dwa renderery — `buildSparkline` (lista cena + data) i `verCard` (ceny zbite w linię). Dane z datami są w obu (`address_versions[].price_history[].date`), więc tylko front.
