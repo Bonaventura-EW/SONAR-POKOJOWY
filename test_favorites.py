@@ -234,6 +234,10 @@ def test_api_alert():
         gen = ag.APIGenerator(output_dir=str(tmp / 'api'))
         now = __import__('datetime').datetime.now(gen.tz)
 
+        def first():
+            alerts = gen._favorites_alerts()
+            return alerts[0] if alerts else None
+
         def status(**kw):
             (tmp / 'favorites_status.json').write_text(
                 json.dumps(kw, default=str), encoding='utf-8')
@@ -242,12 +246,12 @@ def test_api_alert():
             # a) komplet pomiarów — cisza w eterze
             status(checked_at=now.isoformat(), tracked=28, measured=28,
                    failed=0, failed_ids=[], last_snapshot_at=now.isoformat())
-            check("komplet pomiarów = brak alertu", gen._favorites_alert() is None)
+            check("komplet pomiarów = brak alertu", first() is None)
 
             # b) część ofert bez pomiaru — ostrzeżenie JUŻ w tym skanie
             status(checked_at=now.isoformat(), tracked=28, measured=26, failed=2,
                    failed_ids=['1d6ZfZ', '1bw9sZ'], last_snapshot_at=now.isoformat())
-            alert = gen._favorites_alert()
+            alert = first()
             check("2 z 28 bez pomiaru = warning",
                   alert and alert['severity'] == 'warning', str(alert and alert['severity']))
             check("alert nazywa po imieniu, czego brakuje",
@@ -259,7 +263,7 @@ def test_api_alert():
             #    bez czekania aż dane się zestarzeją
             status(checked_at=now.isoformat(), tracked=28, measured=0, failed=28,
                    failed_ids=['1d6ZfZ'], last_snapshot_at=now.isoformat())
-            alert = gen._favorites_alert()
+            alert = first()
             check("zero pomiarów = critical w tym samym skanie",
                   alert and alert['severity'] == 'critical', str(alert and alert['severity']))
 
@@ -269,7 +273,7 @@ def test_api_alert():
             (tmp / 'favorites_tracking.json').write_text(json.dumps(
                 {'1d6ZfZ': {'snapshots': [{'ts': old, 'status': 'active'}]}}),
                 encoding='utf-8')
-            alert = gen._favorites_alert()
+            alert = first()
             check("brak meldunku + pomiar sprzed 6 dni = critical",
                   alert and alert['severity'] == 'critical', str(alert and alert['severity']))
             check("alert podaje wiek danych",
@@ -280,7 +284,7 @@ def test_api_alert():
             (tmp / 'favorites_tracking.json').write_text(json.dumps(
                 {'1d6ZfZ': {'snapshots': [{'ts': now.isoformat(), 'status': 'active'}]}}),
                 encoding='utf-8')
-            check("świeży pomiar = brak alertu", gen._favorites_alert() is None)
+            check("świeży pomiar = brak alertu", first() is None)
 
             # f) wszystkie zdjęte z OLX: komunikat zamiast fałszywej awarii (25.12.2026)
             old = (now - timedelta(days=3)).isoformat()
@@ -290,30 +294,34 @@ def test_api_alert():
                     {f'id{i}': {'snapshots': [{'ts': old, 'status': s}]}
                      for i, s in enumerate(statuses)}), encoding='utf-8')
 
-            def kind():
-                alert = gen._favorites_alert()
-                return alert and alert['type']
+            def kinds():
+                return [a['type'] for a in gen._favorites_alerts()]
 
+            stale, removed = 'favorites_stale', 'favorites_all_removed'
             fresh = dict(checked_at=now.isoformat(), tracked=2, measured=2, failed=0,
                          failed_ids=[], last_snapshot_at=old)
             status(**fresh)
             tracked('removed', 'removed')
-            check("wszystkie zdjęte = favorites_all_removed", kind() == 'favorites_all_removed', str(kind()))
-            check("komunikat mówi, że zniknęły", 'zniknęły z OLX' in gen._favorites_alert()['message'])
-            gen.alerts = [gen._favorites_alert()]
+            check("wszystkie zdjęte, tracker działa = tylko all_removed", kinds() == [removed], str(kinds()))
+            check("komunikat mówi, że zniknęły", 'zniknęły z OLX' in first()['message'])
+            gen.alerts = gen._favorites_alerts()
             check("komunikat nie jest awarią systemu", not gen._has_problem_alerts())
             tracked('removed', 'active')
-            check("jedna żywa i stary pomiar = dalej favorites_stale", kind() == 'favorites_stale', str(kind()))
+            check("jedna żywa i stary pomiar = tylko stale", kinds() == [stale], str(kinds()))
+
+            # oba zdarzenia naraz = oba komunikaty
             tracked('removed', 'removed')
             status(**dict(fresh, checked_at=old))
-            check("tracker milczy od 3 dni = favorites_stale", kind() == 'favorites_stale', str(kind()))
+            check("wszystkie zdjęte + tracker milczy od 3 dni = oba", kinds() == [stale, removed], str(kinds()))
             status(**dict(fresh, measured=1, failed=1, failed_ids=['id1']))
-            check("błąd pomiaru = favorites_stale", kind() == 'favorites_stale', str(kind()))
+            check("wszystkie zdjęte + błąd pomiaru = oba", kinds() == [stale, removed], str(kinds()))
+            gen.alerts = gen._favorites_alerts()
+            check("przy obu system zgłasza problem", gen._has_problem_alerts())
             (tmp / 'favorites_status.json').unlink()
 
             # g) brak ulubionych w ogóle — nie ma o co bić na alarm
             (tmp / 'favorites_tracking.json').unlink()
-            check("brak ulubionych = brak alertu", gen._favorites_alert() is None)
+            check("brak ulubionych = brak alertu", first() is None)
         finally:
             ag.DATA_DIR = original_data_dir
 

@@ -9,6 +9,11 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Oba komunikaty o Ulubionych mogą lecieć naraz (2026-12-26)
+- **zgłoszenie Mateusza**: `favorites_stale` (pomiar nie działa) i `favorites_all_removed` (wszystkie zniknęły z OLX) to różne zdarzenia i mogą wystąpić jednocześnie. Dotąd jeden wykluczał drugi.
+- **fix (`src/api_generator.py`)**: `_favorites_alerts()` liczy je niezależnie i zwraca listę. Gdy wszystkie są zdjęte, wiek danych liczy się od ostatniego sprawdzenia przez tracker, więc sama pusta lista nie wywołuje fałszywej awarii. Przy obu naraz `status.current` = `degraded`.
+- **testy**: `test_favorites.py` pokrywa każdy z osobna i oba razem.
+
 ### Komunikat „wszystkie ulubione zniknęły z OLX" zamiast fałszywej awarii (2026-12-25)
 - **zgłoszenie Mateusza** po diagnozie: `status.json` od 22.12 krzyczał `favorites_stale` („bez pomiaru od 66 h"), choć tracker działał. Wszystkie 29 ulubionych zdjęto z OLX, a zdjęta oferta nie dostaje nowych pomiarów, więc ich wiek rósł bez końca.
 - **fix (`src/api_generator.py`)**: nowy alert `favorites_all_removed`, gdy każda ulubiona ma status `removed`, a tracker sprawdził komplet w ostatnich 24 h bez błędów. Severity `warning` (aplikacja zna tylko `warning`/`critical`), ale nie psuje `status.current` ani `health.json`. Gdy tracker milknie albo coś padło, dalej leci `favorites_stale`.

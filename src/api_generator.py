@@ -179,10 +179,8 @@ class APIGenerator:
                     }
                 })
 
-        # 4. Ulubione: pomiar padł albo dane na zakładce się zestarzały
-        fav_alert = self._favorites_alert()
-        if fav_alert:
-            alerts.append(fav_alert)
+        # 4. Ulubione: pomiar padł / wszystkie zniknęły — niezależne, mogą być oba
+        alerts.extend(self._favorites_alerts())
 
         alerts.sort(key=lambda a: 0 if a['severity'] == 'critical' else 1)
         return alerts
@@ -200,19 +198,23 @@ class APIGenerator:
         except (OSError, ValueError):
             return default if default is not None else {}
 
-    def _favorites_all_removed_alert(self, status: Dict) -> Optional[Dict]:
+    def _favorites_alerts(self) -> List[Dict]:
         """
-        Wszystkie ulubione zniknęły z OLX — to nie awaria pomiaru, tylko pusta lista.
-
-        Zdjęta oferta nie dostaje nowych snapshotów, więc przy komplecie zdjętych
-        wiek ostatniego pomiaru rośnie bez końca i `favorites_stale` krzyczał
-        fałszywie (22–25.12.2026). Warunek: tracker NIEDAWNO sprawdził komplet
-        i nic mu nie padło — inaczej decyduje zwykły alert o pomiarze.
+        Alerty o Ulubionych. Dwa niezależne zdarzenia, mogą wystąpić naraz:
+        - favorites_stale       — pomiar nie działa,
+        - favorites_all_removed — wszystkie ulubione zniknęły z OLX.
         """
+        status = self._read_json(DATA_DIR / 'favorites_status.json')
         tracking = self._read_json(DATA_DIR / 'favorites_tracking.json')
+        removed = self._favorites_all_removed_alert(status, tracking)
+        stale = self._favorites_stale_alert(status, tracking, all_removed=bool(removed))
+        return [a for a in (stale, removed) if a]
+
+    def _favorites_all_removed_alert(self, status: Dict, tracking: Dict) -> Optional[Dict]:
+        """Ostatni znany stan każdej ulubionej to `removed` — lista jest pusta."""
         favorites = self._read_json(DATA_DIR / 'favorites.json').get('favorites')
         ids = [f.get('short_id') for f in favorites] if favorites else list(tracking)
-        if not ids or status.get('failed'):
+        if not ids:
             return None
         for short_id in ids:
             snapshots = (tracking.get(short_id) or {}).get('snapshots') or []
@@ -220,13 +222,6 @@ class APIGenerator:
                 return None
 
         checked_at = status.get('checked_at') or ''
-        try:
-            age = datetime.now(self.tz) - datetime.fromisoformat(checked_at)
-        except (TypeError, ValueError):
-            return None
-        if age.total_seconds() / 3600 >= self.FAVORITES_STALE_WARNING_H:
-            return None
-
         return {
             "type": "favorites_all_removed",
             "severity": "warning",
@@ -236,7 +231,8 @@ class APIGenerator:
             "details": {"removed": len(ids), "checkedAt": checked_at}
         }
 
-    def _favorites_alert(self) -> Optional[Dict]:
+    def _favorites_stale_alert(self, status: Dict, tracking: Dict,
+                               all_removed: bool = False) -> Optional[Dict]:
         """
         Alert o zakładce Ulubione: nie udało się pobrać odświeżeń/ceny/statusu,
         albo karty stoją na starym pomiarze.
@@ -246,14 +242,15 @@ class APIGenerator:
         krok workflow ma `continue-on-error`, nic nie szło do scan_history —
         więc przez 15 skanów status.json mówił `operational`, a karty stały
         na pomiarze z 05.11 15:04. Sześć dni ciszy.
+
+        all_removed: zdjęte oferty nie dostają nowych snapshotów, więc wiek
+        ostatniego rósłby bez końca i alert krzyczał fałszywie (22–25.12.2026).
+        Wtedy liczy się, kiedy tracker ostatnio sprawdził listę.
         """
-        status = self._read_json(DATA_DIR / 'favorites_status.json')
-        all_removed = self._favorites_all_removed_alert(status)
-        if all_removed:
-            return all_removed
         last_at = status.get('last_snapshot_at')
+        if all_removed and status.get('checked_at'):
+            last_at = status['checked_at']
         if not last_at:
-            tracking = self._read_json(DATA_DIR / 'favorites_tracking.json')
             stamps = [e['snapshots'][-1]['ts'] for e in tracking.values()
                       if isinstance(e, dict) and e.get('snapshots')
                       and e['snapshots'][-1].get('ts')]
@@ -297,7 +294,7 @@ class APIGenerator:
                 "measured": measured,
                 "failed": failed,
                 "failedIds": status.get('failed_ids', []),
-                "lastSnapshotAt": last_at,
+                "lastSnapshotAt": status.get('last_snapshot_at') or last_at,
                 "hoursSinceSnapshot": hours,
                 "checkedAt": status.get('checked_at'),
             }
