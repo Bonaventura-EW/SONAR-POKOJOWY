@@ -1,14 +1,97 @@
 {
-  "generated_at": "2026-12-26T13:29:23.631492+01:00",
+  "generated_at": "2026-12-26T15:33:04.912910+01:00",
   "statistics": {
     "total_scans": 100,
     "successful": 99,
     "failed": 1,
     "success_rate": 99.0,
-    "avg_duration": 70.34,
-    "avg_offers_found": 395.5
+    "avg_duration": 70.24,
+    "avg_offers_found": 394.2
   },
   "recent_scans": [
+    {
+      "timestamp": "2026-12-26T15:33:04.912910+01:00",
+      "status": "completed",
+      "phases": {
+        "scraping": {
+          "duration": 22.22,
+          "details": {
+            "offers_found": 324,
+            "max_pages": 50
+          }
+        },
+        "profile_scraping": {
+          "duration": 10.87,
+          "details": {
+            "profiles": 10,
+            "profile_offers": 25,
+            "new_from_profiles": 7,
+            "tagged_existing": 18
+          }
+        },
+        "processing": {
+          "duration": 3.62,
+          "details": {
+            "processed": 311,
+            "skipped_no_address": 14,
+            "skipped_no_price": 3,
+            "skipped_no_coords": 3,
+            "skipped_duplicate": 0,
+            "skipped_excluded": 0,
+            "skipped_price_outlier": 0,
+            "skipped_processing_error": 0
+          }
+        },
+        "geocoding": {
+          "duration": 3.57,
+          "details": {
+            "geocoded_addresses": 311
+          }
+        },
+        "address_corrections": {
+          "duration": 0.0,
+          "details": {
+            "corrected": 0,
+            "upgraded": 0
+          }
+        }
+      },
+      "stats": {
+        "raw_offers": 331,
+        "processed": 311,
+        "new": 0,
+        "updated": 311,
+        "reactivated": 1,
+        "total_in_db": 3704,
+        "active": 301,
+        "inactive": 3403,
+        "skipped_no_address": 14,
+        "skipped_no_price": 3,
+        "skipped_no_coords": 3,
+        "skipped_duplicate": 0,
+        "skipped_excluded": 0,
+        "skipped_price_outlier": 0,
+        "verification": {
+          "verified": 50,
+          "reactivated": 0,
+          "kept_alive": 0,
+          "confirmed_inactive": 50,
+          "errors": 0
+        }
+      },
+      "errors": [],
+      "end_timestamp": "2026-12-26T15:33:57.293118+01:00",
+      "total_duration": 52.38,
+      "performance": {
+        "offers_per_second": 6.32,
+        "pages_scanned": 50,
+        "geocoding_duration": 3.57,
+        "geocoding_per_address": 0.01,
+        "scraping_per_page": 0.44,
+        "processing_success_rate": 94.0
+      },
+      "deactivated_count": 1
+    },
     {
       "timestamp": "2026-12-26T13:29:23.631492+01:00",
       "status": "completed",
@@ -6902,101 +6985,10 @@
         "processing_success_rate": 96.3
       },
       "deactivated_count": 10
-    },
-    {
-      "timestamp": "2026-12-04T10:51:44.952531+01:00",
-      "status": "completed",
-      "phases": {
-        "scraping": {
-          "duration": 44.02,
-          "details": {
-            "offers_found": 453,
-            "max_pages": 50
-          }
-        },
-        "profile_scraping": {
-          "duration": 8.02,
-          "details": {
-            "profiles": 10,
-            "profile_offers": 34,
-            "new_from_profiles": 6,
-            "tagged_existing": 28
-          }
-        },
-        "processing": {
-          "duration": 4.76,
-          "details": {
-            "processed": 441,
-            "skipped_no_address": 11,
-            "skipped_no_price": 1,
-            "skipped_no_coords": 5,
-            "skipped_duplicate": 1,
-            "skipped_excluded": 0,
-            "skipped_price_outlier": 0,
-            "skipped_processing_error": 0
-          }
-        },
-        "geocoding": {
-          "duration": 4.7,
-          "details": {
-            "geocoded_addresses": 441
-          }
-        },
-        "address_corrections": {
-          "duration": 0.0,
-          "details": {
-            "corrected": 0,
-            "upgraded": 0
-          }
-        }
-      },
-      "stats": {
-        "raw_offers": 459,
-        "processed": 441,
-        "new": 0,
-        "updated": 441,
-        "reactivated": 1,
-        "total_in_db": 3643,
-        "active": 405,
-        "inactive": 3238,
-        "skipped_no_address": 11,
-        "skipped_no_price": 1,
-        "skipped_no_coords": 5,
-        "skipped_duplicate": 1,
-        "skipped_excluded": 0,
-        "skipped_price_outlier": 0,
-        "verification": {
-          "verified": 50,
-          "reactivated": 0,
-          "kept_alive": 0,
-          "confirmed_inactive": 50,
-          "errors": 0
-        }
-      },
-      "errors": [],
-      "end_timestamp": "2026-12-04T10:52:53.956785+01:00",
-      "total_duration": 69.0,
-      "performance": {
-        "offers_per_second": 6.65,
-        "pages_scanned": 50,
-        "geocoding_duration": 4.7,
-        "geocoding_per_address": 0.01,
-        "scraping_per_page": 0.88,
-        "processing_success_rate": 96.1
-      },
-      "deactivated_count": 1
     }
   ],
   "charts": {
     "duration_over_time": [
-      {
-        "timestamp": "2026-11-25T17:49:53.804148+01:00",
-        "duration": 62.37,
-        "offers_per_second": 7.52,
-        "scraping_per_page": 0.71,
-        "geocoding_duration": 8.89,
-        "geocoding_per_address": 0.02
-      },
       {
         "timestamp": "2026-11-26T03:02:13.114786+01:00",
         "duration": 54.94,
@@ -7788,15 +7780,17 @@
         "scraping_per_page": 0.55,
         "geocoding_duration": 3.03,
         "geocoding_per_address": 0.01
+      },
+      {
+        "timestamp": "2026-12-26T15:33:04.912910+01:00",
+        "duration": 52.38,
+        "offers_per_second": 6.32,
+        "scraping_per_page": 0.44,
+        "geocoding_duration": 3.57,
+        "geocoding_per_address": 0.01
       }
     ],
     "offers_over_time": [
-      {
-        "timestamp": "2026-11-25T17:49:53.804148+01:00",
-        "raw_offers": 469,
-        "processed": 448,
-        "new": 4
-      },
       {
         "timestamp": "2026-11-26T03:02:13.114786+01:00",
         "raw_offers": 470,
@@ -8390,14 +8384,15 @@
         "raw_offers": 334,
         "processed": 314,
         "new": 1
+      },
+      {
+        "timestamp": "2026-12-26T15:33:04.912910+01:00",
+        "raw_offers": 331,
+        "processed": 311,
+        "new": 0
       }
     ],
     "success_rate": [
-      {
-        "timestamp": "2026-11-25T17:49:53.804148+01:00",
-        "success": 100,
-        "status": "completed"
-      },
       {
         "timestamp": "2026-11-26T03:02:13.114786+01:00",
         "success": 100,
@@ -8890,6 +8885,11 @@
       },
       {
         "timestamp": "2026-12-26T13:29:23.631492+01:00",
+        "success": 100,
+        "status": "completed"
+      },
+      {
+        "timestamp": "2026-12-26T15:33:04.912910+01:00",
         "success": 100,
         "status": "completed"
       }
