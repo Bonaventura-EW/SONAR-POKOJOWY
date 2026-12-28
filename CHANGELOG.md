@@ -9,6 +9,9 @@ Format luźno oparty na [Keep a Changelog](https://keepachangelog.com/pl/).
 
 ## [Nieopublikowane]
 
+### Ulubione: dodano ogłoszenie 1dP9TW (2026-12-28)
+- pokój 11 m², Miasteczko Akademickie (ul. Spadochroniarzy), 990 zł, `1dP9TW` (numeric_id 1120417991), dopisane do `data/favorites.json`.
+
 ### Oba komunikaty o Ulubionych mogą lecieć naraz (2026-12-26)
 - **zgłoszenie Mateusza**: `favorites_stale` (pomiar nie działa) i `favorites_all_removed` (wszystkie zniknęły z OLX) to różne zdarzenia i mogą wystąpić jednocześnie. Dotąd jeden wykluczał drugi.
 - **fix (`src/api_generator.py`)**: `_favorites_alerts()` liczy je niezależnie i zwraca listę. Gdy wszystkie są zdjęte, wiek danych liczy się od ostatniego sprawdzenia przez tracker, więc sama pusta lista nie wywołuje fałszywej awarii. Przy obu naraz `status.current` = `degraded`.
