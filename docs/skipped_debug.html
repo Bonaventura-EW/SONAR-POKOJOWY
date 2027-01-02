@@ -168,13 +168,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
     
         <div class="stat-card no_address">
           <div class="label">Brak adresu</div>
-          <div class="value">16</div>
+          <div class="value">15</div>
           <div class="sub">parser nie znalazł żadnej ulicy w opisie</div>
         </div>
         
         <div class="stat-card no_coords">
           <div class="label">Brak współrzędnych</div>
-          <div class="value">3</div>
+          <div class="value">2</div>
           <div class="sub">parser znalazł adres, geokoder nie</div>
         </div>
         
@@ -186,7 +186,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         
         <div class="stat-card duplicate">
           <div class="label">Duplikaty</div>
-          <div class="value">1</div>
+          <div class="value">2</div>
           <div class="sub">ten sam pokój 2× w wynikach</div>
         </div>
         
@@ -201,14 +201,47 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <div class="filter-bar">
     <label for="category-filter">Kategoria:</label>
     <select id="category-filter">
-      <option value="all">Wszystkie (23 próbek)</option><option value="no_address">Brak adresu (16)</option><option value="no_coords">Brak współrzędnych (3)</option><option value="excluded">Wykluczone (filtr) (0)</option><option value="duplicate">Duplikaty (1)</option><option value="no_price">Brak ceny (3)</option>
+      <option value="all">Wszystkie (22 próbek)</option><option value="no_address">Brak adresu (15)</option><option value="no_coords">Brak współrzędnych (2)</option><option value="excluded">Wykluczone (filtr) (0)</option><option value="duplicate">Duplikaty (2)</option><option value="no_price">Brak ceny (3)</option>
     </select>
     <label for="search-input">Szukaj:</label>
     <input type="text" id="search-input" placeholder="filtruj po tytule/opisie/URL...">
-    <span class="timestamp">Aktualizacja: 2027-01-02 15:45</span>
+    <span class="timestamp">Aktualizacja: 2027-01-02 21:35</span>
   </div>
 
   <div class="offer-list" id="offer-list">
+    
+    <div class="offer" data-category="duplicate" data-search="wynajmę pokój jednoosobowy ">
+      <div class="offer-header">
+        <span class="badge duplicate">duplikat</span>
+        <div class="offer-title">Wynajmę pokój jednoosobowy</div>
+        
+      </div>
+      
+      <div class="offer-meta"><span class="parsed-addr">parsed: "Nowy Świat"</span></div>
+      
+        <div class="duplicate-compare">
+          <div class="duplicate-compare-title">
+            🔗 Porównaj oferty
+            <span class="similarity-pill">97.4% podobne</span>
+          </div>
+          <div class="duplicate-compare-grid">
+            <div class="duplicate-side this">
+              <div class="role-label">⚠️ Odrzucone (duplikat)</div>
+              <strong>Wynajmę pokój jednoosobowy</strong>
+              <a href="https://www.olx.pl/d/oferta/wynajme-pokoj-jednoosobowy-CID3-ID1dSTsp.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="url">www.olx.pl/d/oferta/wynajme-pokoj-jednoosobowy-CID3-ID1dSTsp.html?search_reason=search%7Corganic ↗</a>
+              <div class="meta">parsed: Nowy Świat · cena: 800 zł</div>
+            </div>
+            <div class="duplicate-arrow">≈</div>
+            <div class="duplicate-side original">
+              <div class="role-label">✅ Pozostawione na mapie</div>
+              <strong>ID: wynajme-pokoj-jednoosobowy-CID3-ID1crNeF</strong>
+              <a href="https://www.olx.pl/d/oferta/wynajme-pokoj-jednoosobowy-CID3-ID1crNeF.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="url">www.olx.pl/d/oferta/wynajme-pokoj-jednoosobowy-CID3-ID1crNeF.html?search_reason=search%7Corganic ↗</a>
+              <div class="meta">adres: Nowy Świat · cena: 800 zł</div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
     
     <div class="offer" data-category="duplicate" data-search="pokój 14m ul. ponikwoda w domku jednorodzinnym - bez dodatkowych opłat ">
       <div class="offer-header">
@@ -254,17 +287,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
       
     </div>
     
-    <div class="offer" data-category="no_address" data-search="pokój do wynajęcia pokój do wynajęcia lublin siewna,oferuję umeblowany pokój w atrakcyjnej cenie 700 pln miesięcznie. pokój jest idealny dla studenta,studentki lub młodego pracującego który szuka komfortowego miejsca do życia. w łazience znajdziesz wannę oraz prysznic, co zapewnia wygodę,do dyspozycji kuchnia,możliwość podłączenia do internetu. ściany są w jasnym kolorze, a podłoga w kafelkach. dodatkowo, w pokojach zastosowano drewniane materiały podłogowe, co dodaje ciepła. to świetna okazja, aby zamieszkać w pr">
-      <div class="offer-header">
-        <span class="badge no_address">brak adresu</span>
-        <div class="offer-title">pokój do wynajęcia</div>
-        <a href="https://www.olx.pl/d/oferta/pokoj-do-wynajecia-CID3-ID1bGjNm.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokój do wynajęcia Lublin Siewna,oferuję umeblowany pokój w atrakcyjnej cenie 700 PLN miesięcznie. Pokój jest idealny dla studenta,studentki lub młodego pracującego który szuka komfortowego miejsca do życia. W łazience znajdziesz wannę oraz prysznic, co zapewnia wygodę,do dyspozycji kuchnia,możliwość podłączenia do internetu. Ściany są w jasnym kolorze, a podłoga w kafelkach. Dodatkowo, w pokojach zastosowano drewniane materiały podłogowe, co dodaje ciepła. To świetna okazja, aby zamieszkać w pr</div>
-      
-      
-    </div>
-    
     <div class="offer" data-category="no_address" data-search="pokój do wynajęcia lublin pokój do wynajęcia lublin lublin oferuję do wynajęcia umeblowany jednoosobowy pokój o powierzchni 16 m z balkonem. pokój znajduje się w mieszkaniu w bloku 4 piętrowym na ostatnim piętrze bez windy. przestrzeń jest jasna i przytulna, co sprzyja komfortowi. w kuchni znajdziesz wysokiej jakości sprzęt, w tym piekarnik, lodówkę. mieszkanie po generalnym remoncie . całość utrzymana jest w estetycznej bieli, co dodaje nowoczesnego charakteru. na podłogach znajdują się panele i płytki, co ułatwia utrzy">
       <div class="offer-header">
         <span class="badge no_address">brak adresu</span>
@@ -295,17 +317,6 @@ Mieszkanie po gruntownym remoncie w 2024 roku, zadbane w nowoczesnym stylu.</div
       
     </div>
     
-    <div class="offer" data-category="no_address" data-search="mieszkanie do wynajęcia mieszkanie do wynajęcia lublin wynajmę słoneczny pokój ok 15 m. kwadratowych w mieszkaniu z oddzielną kuchnią, łazienką i przedpokojem. z drugiego pokoju sporadycznie korzysta właścicielka mieszkania. tel 60*******13">
-      <div class="offer-header">
-        <span class="badge no_address">brak adresu</span>
-        <div class="offer-title">Mieszkanie do wynajęcia</div>
-        <a href="https://www.olx.pl/d/oferta/mieszkanie-do-wynajecia-CID3-ID1dTz3U.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Mieszkanie do wynajęcia Lublin Wynajmę słoneczny pokój ok 15 m. kwadratowych w mieszkaniu z oddzielną kuchnią, łazienką i przedpokojem. Z drugiego pokoju sporadycznie korzysta właścicielka mieszkania. tel 60*******13</div>
-      
-      
-    </div>
-    
     <div class="offer" data-category="no_address" data-search="pokoj 16m2 w domujednorodzinnym pokoj 16m2 w domujednorodzinnym lublin pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu">
       <div class="offer-header">
         <span class="badge no_address">brak adresu</span>
@@ -313,6 +324,17 @@ Mieszkanie po gruntownym remoncie w 2024 roku, zadbane w nowoczesnym stylu.</div
         <a href="https://www.olx.pl/d/oferta/pokoj-16m2-w-domujednorodzinnym-CID3-ID1cgVFk.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
       </div>
       <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokoj 16m2 w domujednorodzinnym Lublin Pokój w domu jednorodzinnym zamykany , spokojna okolica wygodna komunikacja blisko centrum wszelkie sklepy w bliskim sasiectwie  w domu jest czysto i ciepło spokojnie panuje miła atmosfera zapraszam do kontaktu</div>
+      
+      
+    </div>
+    
+    <div class="offer" data-category="no_address" data-search="mieszkanie do wynajęcia mieszkanie do wynajęcia lublin wynajmę słoneczny pokój ok 15 m. kwadratowych w mieszkaniu z oddzielną kuchnią, łazienką i przedpokojem. z drugiego pokoju sporadycznie korzysta właścicielka mieszkania. tel 60*******13">
+      <div class="offer-header">
+        <span class="badge no_address">brak adresu</span>
+        <div class="offer-title">Mieszkanie do wynajęcia</div>
+        <a href="https://www.olx.pl/d/oferta/mieszkanie-do-wynajecia-CID3-ID1dTz3U.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Mieszkanie do wynajęcia Lublin Wynajmę słoneczny pokój ok 15 m. kwadratowych w mieszkaniu z oddzielną kuchnią, łazienką i przedpokojem. Z drugiego pokoju sporadycznie korzysta właścicielka mieszkania. tel 60*******13</div>
       
       
     </div>
@@ -345,25 +367,6 @@ Więcej informacji na telefon.</div>
       
     </div>
     
-    <div class="offer" data-category="no_address" data-search="pokój do wynajęcia pokój do wynajęcia lublin wynajmiesz umeblowany pokój jednoosobowy za 1200 zł. pokój jest jasny, ma drewnianą podłogę i gładkie ściany w jasnych kolorach.
-
-do dyspozycji masz kuchnię z piekarnikiem, płytą grzewczą, mikrofalówką i lodówką. łazienka ma prysznic i pojedynczą umywalkę. oferta jest przeznaczona dla kobiet.
-
-skontaktuj się, aby poznać szczegóły i umówić oglądanie.">
-      <div class="offer-header">
-        <span class="badge no_address">brak adresu</span>
-        <div class="offer-title">Pokój do wynajęcia</div>
-        <a href="https://www.olx.pl/d/oferta/pokoj-do-wynajecia-CID3-ID1dBzPx.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokój do wynajęcia Lublin Wynajmiesz umeblowany pokój jednoosobowy za 1200 zł. Pokój jest jasny, ma drewnianą podłogę i gładkie ściany w jasnych kolorach.
-
-Do dyspozycji masz kuchnię z piekarnikiem, płytą grzewczą, mikrofalówką i lodówką. Łazienka ma prysznic i pojedynczą umywalkę. Oferta jest przeznaczona dla kobiet.
-
-Skontaktuj się, aby poznać szczegóły i umówić oglądanie.</div>
-      
-      
-    </div>
-    
     <div class="offer" data-category="no_address" data-search="pokój do wynajęcia pokój do wynajęcia lublin oferuję do wynajęcia umeblowany jednoosobowy pokój o powierzchni 16 m z balkonem. pokój znajduje się w mieszkaniu w bloku 4 piętrowym na ostatnim piętrze bez windy. przestrzeń jest jasna i przytulna, co sprzyja komfortowi. w kuchni znajdziesz wysokiej jakości sprzęt, w tym piekarnik, lodówkę. mieszkanie po generalnym remoncie . całość utrzymana jest w estetycznej bieli, co dodaje nowoczesnego charakteru. na podłogach znajdują się panele i płytki, co ułatwia utrzymanie c">
       <div class="offer-header">
         <span class="badge no_address">brak adresu</span>
@@ -382,17 +385,6 @@ Skontaktuj się, aby poznać szczegóły i umówić oglądanie.</div>
         <a href="https://www.olx.pl/d/oferta/wynajme-od-zaraz-pokoj-dla-jednej-osoby-CID3-ID1dDMSj.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
       </div>
       <div class="offer-desc" onclick="this.classList.toggle('expanded')">Wynajmę od zaraz pokój dla jednej osoby Lublin Jestem osobą spokojną, bez nałogów, potrzebujesz osoby spokojnej i ceniącej porządek, jestem taką osobą. Pilnie poszukuję pokoju na pół roku albo na rok.</div>
-      
-      
-    </div>
-    
-    <div class="offer" data-category="no_address" data-search="piękny duży pokój dla dziewczyny piękny duży pokój dla dziewczyny lublin piękny duży pokój 25m na dolnej kondygnacji w nowym domu wynajmę dla dziewczyny utrzymanie porządku w całym domu  do dyspozycji nowoczesna kuchnia z wyposażeniem  salon tv łazienka z prysznicem wolne od zaraz wszystkie warunki do uzg">
-      <div class="offer-header">
-        <span class="badge no_address">brak adresu</span>
-        <div class="offer-title">Piękny duży pokój dla dziewczyny</div>
-        <a href="https://www.olx.pl/d/oferta/piekny-duzy-pokoj-dla-dziewczyny-CID3-ID1dK4oO.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Piękny duży pokój dla dziewczyny Lublin piękny duży pokój 25m na dolnej kondygnacji w nowym domu wynajmę dla dziewczyny utrzymanie porządku w całym domu  do dyspozycji nowoczesna kuchnia z wyposażeniem  salon TV łazienka z prysznicem wolne od zaraz wszystkie warunki do uzg</div>
       
       
     </div>
@@ -422,6 +414,17 @@ Szczegóły:
       
     </div>
     
+    <div class="offer" data-category="no_address" data-search="piękny duży pokój dla dziewczyny piękny duży pokój dla dziewczyny lublin piękny duży pokój 25m na dolnej kondygnacji w nowym domu wynajmę dla dziewczyny utrzymanie porządku w całym domu  do dyspozycji nowoczesna kuchnia z wyposażeniem  salon tv łazienka z prysznicem wolne od zaraz wszystkie warunki do uzg">
+      <div class="offer-header">
+        <span class="badge no_address">brak adresu</span>
+        <div class="offer-title">Piękny duży pokój dla dziewczyny</div>
+        <a href="https://www.olx.pl/d/oferta/piekny-duzy-pokoj-dla-dziewczyny-CID3-ID1dK4oO.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Piękny duży pokój dla dziewczyny Lublin piękny duży pokój 25m na dolnej kondygnacji w nowym domu wynajmę dla dziewczyny utrzymanie porządku w całym domu  do dyspozycji nowoczesna kuchnia z wyposażeniem  salon TV łazienka z prysznicem wolne od zaraz wszystkie warunki do uzg</div>
+      
+      
+    </div>
+    
     <div class="offer" data-category="no_address" data-search="pokój pokoje do wynajęcia pokój pokoje do wynajęcia lublin posiadam do wynajęcia 2 pokoje jednoosobowe w lublinie, więcej info pod nr. telefonu.">
       <div class="offer-header">
         <span class="badge no_address">brak adresu</span>
@@ -429,6 +432,25 @@ Szczegóły:
         <a href="https://www.olx.pl/d/oferta/pokoj-pokoje-do-wynajecia-CID3-ID1cG9B4.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
       </div>
       <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokój pokoje do wynajęcia Lublin Posiadam do wynajęcia 2 pokoje jednoosobowe w Lublinie, Więcej info pod nr. telefonu.</div>
+      
+      
+    </div>
+    
+    <div class="offer" data-category="no_address" data-search="pokój do wynajęcia pokój do wynajęcia lublin wynajmiesz umeblowany pokój jednoosobowy za 1200 zł. pokój jest jasny, ma drewnianą podłogę i gładkie ściany w jasnych kolorach.
+
+do dyspozycji masz kuchnię z piekarnikiem, płytą grzewczą, mikrofalówką i lodówką. łazienka ma prysznic i pojedynczą umywalkę. oferta jest przeznaczona dla kobiet.
+
+skontaktuj się, aby poznać szczegóły i umówić oglądanie.">
+      <div class="offer-header">
+        <span class="badge no_address">brak adresu</span>
+        <div class="offer-title">Pokój do wynajęcia</div>
+        <a href="https://www.olx.pl/d/oferta/pokoj-do-wynajecia-CID3-ID1dBzPx.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
+      </div>
+      <div class="offer-desc" onclick="this.classList.toggle('expanded')">Pokój do wynajęcia Lublin Wynajmiesz umeblowany pokój jednoosobowy za 1200 zł. Pokój jest jasny, ma drewnianą podłogę i gładkie ściany w jasnych kolorach.
+
+Do dyspozycji masz kuchnię z piekarnikiem, płytą grzewczą, mikrofalówką i lodówką. Łazienka ma prysznic i pojedynczą umywalkę. Oferta jest przeznaczona dla kobiet.
+
+Skontaktuj się, aby poznać szczegóły i umówić oglądanie.</div>
       
       
     </div>
@@ -470,29 +492,6 @@ do dyspozycji">
         <span class="badge no_coords">brak współrzędnych</span>
         <div class="offer-title">CENTRUM Okazja duży jasny pokój dwuosobowy Lublina obok Politechniki</div>
         <a href="https://www.olx.pl/d/oferta/centrum-okazja-duzy-jasny-pokoj-dwuosobowy-lublina-obok-politechniki-CID3-ID17cImx.html?search_reason=search%7Corganic" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
-      </div>
-      <div class="offer-desc" onclick="this.classList.toggle('expanded')">CENTRUM Okazja duży jasny pokój dwuosobowy Lublina obok Politechniki Lublin Do wynajęcia od zaraz komfortowy, w pełni umeblowany pokój dwuosobowy w doskonałej lokalizacji – bezpośrednie sąsiedztwo Politechniki Lubelskiej (ok. 2 minuty pieszo). Idealny dla studentów lub osób pracujących.
-Opis pokoju:
-Pokój dwuosobowy – możliwość wynajmu przez 1 lub 2 osoby
-Bardzo jasny – duże okna i dużo naturalnego światła
-W pełni umeblowany: łóżka, biurka, pojemne szafy
-Ciepły, cichy i zadbany dom
-Do dyspozycji</div>
-      <div class="offer-meta"><span class="parsed-addr">parsed: "wynajmu przez 1"</span></div>
-      
-    </div>
-    
-    <div class="offer" data-category="no_coords" data-search="centrum okazja duży jasny pokój dwuosobowy lublina obok politechniki centrum okazja duży jasny pokój dwuosobowy lublina obok politechniki lublin do wynajęcia od zaraz komfortowy, w pełni umeblowany pokój dwuosobowy w doskonałej lokalizacji – bezpośrednie sąsiedztwo politechniki lubelskiej (ok. 2 minuty pieszo). idealny dla studentów lub osób pracujących.
-opis pokoju:
-pokój dwuosobowy – możliwość wynajmu przez 1 lub 2 osoby
-bardzo jasny – duże okna i dużo naturalnego światła
-w pełni umeblowany: łóżka, biurka, pojemne szafy
-ciepły, cichy i zadbany dom
-do dyspozycji">
-      <div class="offer-header">
-        <span class="badge no_coords">brak współrzędnych</span>
-        <div class="offer-title">CENTRUM Okazja duży jasny pokój dwuosobowy Lublina obok Politechniki</div>
-        <a href="https://www.olx.pl/d/oferta/centrum-okazja-duzy-jasny-pokoj-dwuosobowy-lublina-obok-politechniki-CID3-ID17cImx.html?search_reason=search%7Cpromoted" target="_blank" rel="noopener" class="offer-link">→ OLX</a>
       </div>
       <div class="offer-desc" onclick="this.classList.toggle('expanded')">CENTRUM Okazja duży jasny pokój dwuosobowy Lublina obok Politechniki Lublin Do wynajęcia od zaraz komfortowy, w pełni umeblowany pokój dwuosobowy w doskonałej lokalizacji – bezpośrednie sąsiedztwo Politechniki Lubelskiej (ok. 2 minuty pieszo). Idealny dla studentów lub osób pracujących.
 Opis pokoju:
